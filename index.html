@@ -35,8 +35,14 @@
             max-width: 560px;
             margin-left: auto;
             margin-right: auto;
-            height: 270px;
+            height: 240px;
             max-height: 320px;
+        }
+
+        @media (min-width: 640px) {
+            .chart-container {
+                height: 270px;
+            }
         }
 
         @media (min-width: 768px) {
@@ -104,67 +110,68 @@
     <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
 
     <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-stone-200/90">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-2.5">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-2.5 sm:py-3 gap-2.5 lg:gap-3">
+                <div class="flex items-center justify-between gap-2 min-w-0">
+                    <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
                         <span
-                            class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-teal-700 text-white font-bold text-lg shadow-sm">🎯</span>
-                        <div>
-                            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-stone-900 leading-tight">
+                            class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-teal-700 text-white font-bold text-base sm:text-lg shadow-sm shrink-0">🎯</span>
+                        <div class="min-w-0">
+                            <h1 class="text-sm sm:text-base lg:text-lg font-extrabold tracking-tight text-stone-900 leading-tight truncate">
                                 TCS NQT Master Syllabus & 6-Week Planner</h1>
-                            <p class="text-xs text-stone-500">All 47 Original + 15 Newly Audited Topics (62 Total
-                                To-Dos)</p>
+                            <p class="text-[11px] sm:text-xs text-stone-500 truncate">47 Original + 15 Added (62 Total To-Dos)</p>
                         </div>
                     </div>
-                    <div class="md:hidden text-right">
+                    <div class="lg:hidden shrink-0">
                         <span id="mobileProgressBadge"
-                            class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-800">0
+                            class="inline-block px-2 py-1 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800 whitespace-nowrap">0
                             / 62 Done</span>
                     </div>
                 </div>
 
-                <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1">
-                    <a href="#overview"
-                        class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-stone-700 hover:bg-stone-200/70 transition whitespace-nowrap">📊
-                        Audit Overview</a>
-                    <a href="#roadmap"
-                        class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-teal-700 text-white hover:bg-teal-800 transition whitespace-nowrap shadow-sm">🗓️
-                        6-Week To-Do Guide</a>
-                    <a href="#syllabus"
-                        class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-stone-700 hover:bg-stone-200/70 transition whitespace-nowrap">✅
-                        All 62 Topics</a>
-                    <a href="#strategy"
-                        class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-stone-700 hover:bg-stone-200/70 transition whitespace-nowrap">⚡
-                        PYQ Formulas & Rules</a>
-                </nav>
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between lg:justify-end gap-2 lg:gap-3 min-w-0">
+                    <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 -mx-1 px-1">
+                        <a href="#overview"
+                            class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-700 hover:bg-stone-200/70 transition whitespace-nowrap">📊
+                            Overview</a>
+                        <a href="#roadmap"
+                            class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-700 text-white hover:bg-teal-800 transition whitespace-nowrap shadow-sm">🗓️
+                            6-Week Guide</a>
+                        <a href="#syllabus"
+                            class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-700 hover:bg-stone-200/70 transition whitespace-nowrap">✅
+                            62 Topics</a>
+                        <a href="#strategy"
+                            class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-700 hover:bg-stone-200/70 transition whitespace-nowrap">⚡
+                            PYQ Vault</a>
+                    </nav>
 
-                <div class="hidden md:flex items-center gap-3">
-                    <div class="w-36">
-                        <div class="flex justify-between text-[11px] font-bold text-stone-600 mb-1">
-                            <span>Mastery</span>
-                            <span id="headerProgressText">0 / 62 (0%)</span>
+                    <div class="flex items-center justify-between sm:justify-end gap-2 pt-1.5 sm:pt-0 border-t border-stone-200/70 sm:border-t-0 shrink-0">
+                        <div class="hidden xl:block w-32">
+                            <div class="flex justify-between text-[11px] font-bold text-stone-600 mb-1">
+                                <span>Mastery</span>
+                                <span id="headerProgressText">0 / 62 (0%)</span>
+                            </div>
+                            <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+                                <div id="headerProgressBar" class="h-full bg-teal-700 transition-all duration-300"
+                                    style="width: 0%"></div>
+                            </div>
                         </div>
-                        <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
-                            <div id="headerProgressBar" class="h-full bg-teal-700 transition-all duration-300"
-                                style="width: 0%"></div>
-                        </div>
-                    </div>
-                    <button id="resetProgressBtn" type="button" title="Reset all completed checkboxes"
-                        class="px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white text-xs font-semibold text-stone-600 hover:bg-stone-100 hover:text-stone-900 transition">↺
-                        Reset</button>
-                    <button id="authSignInBtn" type="button"
-                        class="px-3 py-1.5 rounded-lg bg-stone-900 text-white text-xs font-semibold hover:bg-stone-800 transition whitespace-nowrap shadow-sm">
-                        Sign in to Sync
-                    </button>
-                    <div id="authUserPanel" class="hidden items-center gap-2">
-                        <span id="syncStatusBadge"
-                            class="px-2 py-1 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800">Synced</span>
-                        <span id="authUserName" class="text-xs font-semibold text-stone-700 max-w-[110px] truncate"></span>
-                        <button id="authSignOutBtn" type="button"
-                            class="px-2 py-1 rounded-lg border border-stone-300 bg-white text-xs font-semibold text-stone-600 hover:bg-stone-100 transition">
-                            Sign out
+                        <button id="resetProgressBtn" type="button" title="Reset all completed checkboxes"
+                            class="px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white text-xs font-semibold text-stone-600 hover:bg-stone-100 hover:text-stone-900 transition whitespace-nowrap">↺
+                            Reset</button>
+                        <button id="authSignInBtn" type="button"
+                            class="px-3 py-1.5 rounded-lg bg-stone-900 text-white text-xs font-semibold hover:bg-stone-800 transition whitespace-nowrap shadow-sm">
+                            Sign in to Sync
                         </button>
+                        <div id="authUserPanel" class="hidden items-center gap-1.5 sm:gap-2 min-w-0">
+                            <span id="syncStatusBadge"
+                                class="px-2 py-1 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800 whitespace-nowrap">Synced</span>
+                            <span id="authUserName" class="text-xs font-semibold text-stone-700 max-w-[90px] sm:max-w-[110px] truncate"></span>
+                            <button id="authSignOutBtn" type="button"
+                                class="px-2 py-1 rounded-lg border border-stone-300 bg-white text-xs font-semibold text-stone-600 hover:bg-stone-100 transition whitespace-nowrap">
+                                Sign out
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -300,34 +307,34 @@
 
                 <div
                     class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-stone-200/80 mb-5">
-                    <div class="flex flex-wrap items-center gap-1.5">
+                    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap pb-1 sm:pb-0">
                         <button type="button" data-week="all"
-                            class="week-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-900 text-white transition">All
+                            class="week-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-900 text-white transition whitespace-nowrap shrink-0">All
                             6 Weeks (42 Days)</button>
                         <button type="button" data-week="1"
-                            class="week-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Week
+                            class="week-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition whitespace-nowrap shrink-0">Week
                             1: Quant Core</button>
                         <button type="button" data-week="2"
-                            class="week-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Week
+                            class="week-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition whitespace-nowrap shrink-0">Week
                             2: Quant Applied & DI</button>
                         <button type="button" data-week="3"
-                            class="week-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Week
+                            class="week-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition whitespace-nowrap shrink-0">Week
                             3: Quant Adv & Geom</button>
                         <button type="button" data-week="4"
-                            class="week-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Week
+                            class="week-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition whitespace-nowrap shrink-0">Week
                             4: Logic Core</button>
                         <button type="button" data-week="5"
-                            class="week-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Week
+                            class="week-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition whitespace-nowrap shrink-0">Week
                             5: Visual Logic & Grammar</button>
                         <button type="button" data-week="6"
-                            class="week-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Week
+                            class="week-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition whitespace-nowrap shrink-0">Week
                             6: Verbal & Recall</button>
                     </div>
 
-                    <div class="flex items-center gap-2 shrink-0">
-                        <label for="daySelectFilter" class="text-xs font-semibold text-stone-500">Jump to Day:</label>
+                    <div class="flex items-center gap-2 w-full sm:w-auto shrink-0">
+                        <label for="daySelectFilter" class="text-xs font-semibold text-stone-500 whitespace-nowrap">Jump to Day:</label>
                         <select id="daySelectFilter"
-                            class="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-bold text-stone-800 focus:outline-none focus:border-teal-700 max-w-[230px]">
+                            class="flex-1 sm:flex-none rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-bold text-stone-800 focus:outline-none focus:border-teal-700 sm:max-w-[230px]">
                             <option value="all">Show Filtered Days</option>
                         </select>
                     </div>
@@ -378,16 +385,16 @@
                             Verbal Ability (13)</button>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 text-xs">
                         <select id="originFilter"
-                            class="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 font-semibold text-stone-700 focus:outline-none focus:border-teal-700">
+                            class="w-full sm:w-auto rounded-lg border border-stone-300 bg-white px-2.5 py-2 sm:py-1.5 font-semibold text-stone-700 focus:outline-none focus:border-teal-700">
                             <option value="all">Origin: All (47 Orig + 15 New)</option>
                             <option value="new">✨ Newly Discovered Gaps Only (15)</option>
                             <option value="original">📋 Original List Topics Only (47)</option>
                         </select>
 
                         <select id="priorityFilter"
-                            class="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 font-semibold text-stone-700 focus:outline-none focus:border-teal-700">
+                            class="w-full sm:w-auto rounded-lg border border-stone-300 bg-white px-2.5 py-2 sm:py-1.5 font-semibold text-stone-700 focus:outline-none focus:border-teal-700">
                             <option value="all">Priority: All Tiers</option>
                             <option value="critical">🔥 Critical Gap / High PYQ</option>
                             <option value="core">📘 Core Foundation</option>
@@ -396,13 +403,13 @@
                         </select>
 
                         <select id="statusFilter"
-                            class="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 font-semibold text-stone-700 focus:outline-none focus:border-teal-700">
+                            class="w-full sm:w-auto rounded-lg border border-stone-300 bg-white px-2.5 py-2 sm:py-1.5 font-semibold text-stone-700 focus:outline-none focus:border-teal-700">
                             <option value="all">Status: All To-Dos</option>
                             <option value="pending">⬜ Pending To-Do</option>
                             <option value="done">✅ Completed</option>
                         </select>
 
-                        <span id="filteredCountLabel" class="ml-auto font-bold text-stone-500">Showing 62 of 62
+                        <span id="filteredCountLabel" class="sm:ml-auto font-bold text-stone-500 pt-1 sm:pt-0">Showing 62 of 62
                             topics</span>
                     </div>
                 </div>
@@ -434,12 +441,12 @@
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                                 <h3 class="text-base font-extrabold text-stone-900">1. Dual Verbal Pattern Switcher
                                     (25–26 Mins)</h3>
-                                <div class="inline-flex rounded-lg bg-stone-200 p-0.5 text-xs font-bold">
+                                <div class="inline-flex w-full sm:w-auto rounded-lg bg-stone-200 p-0.5 text-xs font-bold">
                                     <button type="button" id="verbalNewBtn"
-                                        class="px-3 py-1 rounded-md bg-teal-700 text-white shadow-sm transition">2026–2027
+                                        class="flex-1 sm:flex-none px-3 py-1.5 sm:py-1 rounded-md bg-teal-700 text-white shadow-sm transition">2026–2027
                                         Hiring</button>
                                     <button type="button" id="verbalOldBtn"
-                                        class="px-3 py-1 rounded-md text-stone-700 hover:text-stone-900 transition">Traditional
+                                        class="flex-1 sm:flex-none px-3 py-1.5 sm:py-1 rounded-md text-stone-700 hover:text-stone-900 transition">Traditional
                                         / Paid iON</button>
                                 </div>
                             </div>
@@ -499,7 +506,7 @@
             class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
             <p>TCS NQT Master Syllabus Audit & 6-Week Interactive Study Guide · Covers all 47 Original + 15 Discovered
                 Topics.</p>
-            <p class="font-semibold text-stone-600">Progress saves automatically in your browser.</p>
+            <p class="font-semibold text-stone-600">Progress saves locally and syncs live across devices when signed in.</p>
         </div>
     </footer>
 
