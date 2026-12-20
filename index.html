@@ -4,7 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TCS NQT Master Syllabus Audit & 6-Week Interactive Planner</title>
+    <meta name="theme-color" content="#0F766E">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="NQT Planner">
+    <link rel="icon" type="image/jpeg" href="./logo.jpg">
+    <link rel="apple-touch-icon" href="./logo.jpg">
+    <link rel="manifest" href="./manifest.json">
+    <title>TCS NQT Planner — 62-Topic 6-Week Tracker</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <!-- Firebase SDK (Auth + Cloud Firestore) -->
@@ -114,62 +121,77 @@
             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-2.5 sm:py-3 gap-2.5 lg:gap-3">
                 <div class="flex items-center justify-between gap-2 min-w-0">
                     <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
-                        <span
-                            class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-teal-700 text-white font-bold text-base sm:text-lg shadow-sm shrink-0">🎯</span>
+                        <img src="./logo.jpg" alt="TCS NQT Planner logo"
+                            class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl shadow-sm shrink-0 object-cover border border-stone-200/80 bg-white">
                         <div class="min-w-0">
-                            <h1 class="text-sm sm:text-base lg:text-lg font-extrabold tracking-tight text-stone-900 leading-tight truncate">
-                                TCS NQT Master Syllabus & 6-Week Planner</h1>
-                            <p class="text-[11px] sm:text-xs text-stone-500 truncate">47 Original + 15 Added (62 Total To-Dos)</p>
+                            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-stone-900 leading-tight whitespace-nowrap">
+                                TCS NQT Planner</h1>
+                            <p class="text-[11px] text-stone-500 whitespace-nowrap">62 Topics · 6 Weeks</p>
                         </div>
                     </div>
                     <div class="lg:hidden shrink-0">
                         <span id="mobileProgressBadge"
-                            class="inline-block px-2 py-1 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800 whitespace-nowrap">0
-                            / 62 Done</span>
+                            class="inline-block px-2 py-1 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800 whitespace-nowrap">0/62</span>
                     </div>
                 </div>
 
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between lg:justify-end gap-2 lg:gap-3 min-w-0">
-                    <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 -mx-1 px-1">
-                        <a href="#overview"
-                            class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-700 hover:bg-stone-200/70 transition whitespace-nowrap">📊
-                            Overview</a>
-                        <a href="#roadmap"
-                            class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-700 text-white hover:bg-teal-800 transition whitespace-nowrap shadow-sm">🗓️
-                            6-Week Guide</a>
-                        <a href="#syllabus"
-                            class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-700 hover:bg-stone-200/70 transition whitespace-nowrap">✅
-                            62 Topics</a>
-                        <a href="#strategy"
-                            class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-700 hover:bg-stone-200/70 transition whitespace-nowrap">⚡
-                            PYQ Vault</a>
+                    <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5 -mx-1 px-1">
+                        <a href="#overview" title="Dashboard & Progress"
+                            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-stone-700 hover:bg-stone-200/70 transition whitespace-nowrap">📊
+                            <span class="hidden sm:inline">Progress</span></a>
+                        <a href="#roadmap" title="6-Week Study Guide"
+                            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-teal-700 text-white hover:bg-teal-800 transition whitespace-nowrap shadow-sm">🗓️
+                            <span>6-Week</span></a>
+                        <a href="#syllabus" title="All 62 Topics"
+                            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-stone-700 hover:bg-stone-200/70 transition whitespace-nowrap">✅
+                            <span>62 Topics</span></a>
+                        <a href="#strategy" title="PYQ Formulas & Exam Rules"
+                            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-stone-700 hover:bg-stone-200/70 transition whitespace-nowrap">⚡
+                            <span>PYQ</span></a>
                     </nav>
 
-                    <div class="flex items-center justify-between sm:justify-end gap-2 pt-1.5 sm:pt-0 border-t border-stone-200/70 sm:border-t-0 shrink-0">
-                        <div class="hidden xl:block w-32">
-                            <div class="flex justify-between text-[11px] font-bold text-stone-600 mb-1">
-                                <span>Mastery</span>
-                                <span id="headerProgressText">0 / 62 (0%)</span>
+                    <div class="flex items-center justify-between sm:justify-end gap-1.5 pt-1.5 sm:pt-0 border-t border-stone-200/70 sm:border-t-0 shrink-0">
+                        <div class="hidden xl:flex items-center gap-2 mr-1">
+                            <div class="w-24">
+                                <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+                                    <div id="headerProgressBar" class="h-full bg-teal-700 transition-all duration-300"
+                                        style="width: 0%"></div>
+                                </div>
                             </div>
-                            <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
-                                <div id="headerProgressBar" class="h-full bg-teal-700 transition-all duration-300"
-                                    style="width: 0%"></div>
-                            </div>
+                            <span id="headerProgressText" class="text-[11px] font-bold text-stone-600 whitespace-nowrap">0/62 (0%)</span>
                         </div>
-                        <button id="resetProgressBtn" type="button" title="Reset all completed checkboxes"
-                            class="px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white text-xs font-semibold text-stone-600 hover:bg-stone-100 hover:text-stone-900 transition whitespace-nowrap">↺
-                            Reset</button>
-                        <button id="authSignInBtn" type="button"
-                            class="px-3 py-1.5 rounded-lg bg-stone-900 text-white text-xs font-semibold hover:bg-stone-800 transition whitespace-nowrap shadow-sm">
-                            Sign in to Sync
+                        <button id="pwaInstallBtn" type="button" title="Install app on your device" aria-label="Install app"
+                            class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-stone-300 bg-white text-stone-700 hover:bg-teal-50 hover:border-teal-600 hover:text-teal-800 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+                            </svg>
                         </button>
-                        <div id="authUserPanel" class="hidden items-center gap-1.5 sm:gap-2 min-w-0">
-                            <span id="syncStatusBadge"
-                                class="px-2 py-1 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800 whitespace-nowrap">Synced</span>
-                            <span id="authUserName" class="text-xs font-semibold text-stone-700 max-w-[90px] sm:max-w-[110px] truncate"></span>
-                            <button id="authSignOutBtn" type="button"
-                                class="px-2 py-1 rounded-lg border border-stone-300 bg-white text-xs font-semibold text-stone-600 hover:bg-stone-100 transition whitespace-nowrap">
-                                Sign out
+                        <button id="resetProgressBtn" type="button" title="Reset all completed topics" aria-label="Reset progress"
+                            class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-stone-300 bg-white text-stone-600 hover:bg-stone-100 hover:text-stone-900 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.6 18.4A8 8 0 0019.9 13M18.4 5.6A8 8 0 004.1 11" />
+                            </svg>
+                        </button>
+                        <button id="authSignInBtn" type="button" title="Sign in with Google to sync across devices"
+                            class="inline-flex items-center gap-1.5 px-2.5 h-8 rounded-lg bg-stone-900 text-white text-xs font-semibold hover:bg-stone-800 transition whitespace-nowrap shadow-sm">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3" />
+                            </svg>
+                            <span>Sign in</span>
+                        </button>
+                        <div id="authUserPanel" class="hidden items-center gap-1.5 min-w-0">
+                            <span id="syncStatusBadge" title="Cloud sync status"
+                                class="inline-flex items-center gap-1 px-2 h-8 rounded-lg text-[11px] font-bold bg-teal-100 text-teal-800 whitespace-nowrap">
+                                <span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span>
+                                <span id="syncStatusText" class="hidden sm:inline">Synced</span>
+                            </span>
+                            <span id="authUserName" class="hidden sm:inline text-xs font-semibold text-stone-700 max-w-[90px] truncate"></span>
+                            <button id="authSignOutBtn" type="button" title="Sign out" aria-label="Sign out"
+                                class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-stone-300 bg-white text-stone-600 hover:bg-rose-50 hover:border-rose-300 hover:text-rose-700 transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2h5a2 2 0 012 2v1" />
+                                </svg>
                             </button>
                         </div>
                     </div>
@@ -183,81 +205,94 @@
         <section id="overview" class="scroll-mt-24 space-y-6">
             <div class="bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-7 shadow-sm">
                 <div
-                    class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-stone-100 pb-5 mb-6">
-                    <div class="max-w-3xl">
+                    class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-stone-100 pb-4 mb-5">
+                    <div>
                         <span
-                            class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 mb-2">📌
-                            2026–2027 TCS NQT Syllabus Audit</span>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 tracking-tight">Executive Coverage
-                            Audit & Live Readiness Dashboard</h2>
-                        <p class="mt-2 text-sm text-stone-600 leading-relaxed">
-                            This dashboard synthesizes your original <strong>47-topic list</strong> against 2024–2026
-                            TCS NQT previous year papers and the updated 2026–2027 hiring pattern. While your
-                            Quantitative list is nearly complete (needing only 3 additions), Logical Reasoning requires
-                            7 visual/analytical additions and Verbal Ability requires 5 format-specific
-                            additions—bringing your complete master checklist to <strong>62 interactive topics</strong>
-                            spread across a balanced 6-week plan.
-                        </p>
+                            class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200 mb-1.5">🎯
+                            2026–2027 TCS NQT</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 tracking-tight">Progress Dashboard</h2>
+                        <p class="mt-1 text-xs sm:text-sm text-stone-500">One unified 62-topic syllabus across 6 weeks — track total, section, and weekly completion live.</p>
                     </div>
-                    <div class="flex flex-wrap gap-2 shrink-0">
-                        <button id="checkLowPriorityBtn" type="button"
-                            class="px-3.5 py-2 rounded-xl border border-stone-300 bg-stone-50 hover:bg-stone-100 text-xs font-bold text-stone-700 transition">
-                            ⏭️ Mark 8 Conditional/Low-Priority Done
-                        </button>
+                    <button id="checkLowPriorityBtn" type="button" title="Mark 8 conditional/low-priority topics done"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-stone-300 bg-stone-50 hover:bg-stone-100 text-xs font-bold text-stone-700 transition self-start sm:self-auto whitespace-nowrap">
+                        ⏭️ <span>Skip 8 Low-Priority</span>
+                    </button>
+                </div>
+
+                <!-- Overall Linear Progress Bar -->
+                <div class="rounded-xl bg-teal-50/70 border border-teal-200/80 p-4 mb-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm font-extrabold text-teal-900">📈 Total Syllabus Progress</span>
+                            <span id="kpiCompletedPct" class="px-2 py-0.5 rounded-full text-xs font-bold bg-teal-700 text-white">0%</span>
+                        </div>
+                        <div class="text-xs font-bold text-teal-900">
+                            <span id="kpiCompletedCount">0</span> / 62 done · <span id="kpiRemainingText" class="text-teal-700">62 left</span>
+                        </div>
+                    </div>
+                    <div class="w-full h-3 bg-white/90 rounded-full overflow-hidden border border-teal-200/70">
+                        <div id="totalProgressBar" class="h-full bg-teal-700 transition-all duration-300 rounded-full" style="width: 0%"></div>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8">
+                <!-- Section Progress KPI Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6">
                     <div class="rounded-xl bg-[#FAF8F5] border border-stone-200/80 p-4">
-                        <div class="text-xs font-semibold text-stone-500 uppercase tracking-wider">Complete Master List
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-bold text-stone-700">📐 Quantitative</span>
+                            <span id="secQuantPct" class="text-xs font-extrabold text-teal-700">0%</span>
                         </div>
-                        <div class="mt-1 flex items-baseline gap-2">
-                            <span class="text-2xl sm:text-3xl font-extrabold text-stone-900">62</span>
-                            <span class="text-xs font-semibold text-teal-700">Total Topics</span>
+                        <div class="flex items-baseline gap-1.5 mb-2">
+                            <span id="secQuantCount" class="text-2xl font-extrabold text-stone-900">0</span>
+                            <span class="text-xs font-semibold text-stone-500">/ 28 topics</span>
                         </div>
-                        <p class="mt-1 text-xs text-stone-500">28 Quant · 21 Logic · 13 Verbal</p>
+                        <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+                            <div id="secQuantBar" class="h-full bg-teal-700 transition-all duration-300 rounded-full" style="width: 0%"></div>
+                        </div>
                     </div>
 
                     <div class="rounded-xl bg-[#FAF8F5] border border-stone-200/80 p-4">
-                        <div class="text-xs font-semibold text-stone-500 uppercase tracking-wider">Your Original List
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-bold text-stone-700">🧠 Logical</span>
+                            <span id="secLogicalPct" class="text-xs font-extrabold text-amber-700">0%</span>
                         </div>
-                        <div class="mt-1 flex items-baseline gap-2">
-                            <span class="text-2xl sm:text-3xl font-extrabold text-teal-700">47</span>
-                            <span class="text-xs font-semibold text-stone-600">Retained</span>
+                        <div class="flex items-baseline gap-1.5 mb-2">
+                            <span id="secLogicalCount" class="text-2xl font-extrabold text-stone-900">0</span>
+                            <span class="text-xs font-semibold text-stone-500">/ 21 topics</span>
                         </div>
-                        <p class="mt-1 text-xs text-stone-500">All 47 included in 6-week plan</p>
+                        <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+                            <div id="secLogicalBar" class="h-full bg-amber-600 transition-all duration-300 rounded-full" style="width: 0%"></div>
+                        </div>
                     </div>
 
-                    <div class="rounded-xl bg-amber-50/70 border border-amber-200/80 p-4">
-                        <div class="text-xs font-semibold text-amber-800 uppercase tracking-wider">Newly Discovered Gaps
+                    <div class="rounded-xl bg-[#FAF8F5] border border-stone-200/80 p-4">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-bold text-stone-700">📖 Verbal</span>
+                            <span id="secVerbalPct" class="text-xs font-extrabold text-indigo-700">0%</span>
                         </div>
-                        <div class="mt-1 flex items-baseline gap-2">
-                            <span class="text-2xl sm:text-3xl font-extrabold text-amber-700">+15</span>
-                            <span class="text-xs font-semibold text-amber-800">Added</span>
+                        <div class="flex items-baseline gap-1.5 mb-2">
+                            <span id="secVerbalCount" class="text-2xl font-extrabold text-stone-900">0</span>
+                            <span class="text-xs font-semibold text-stone-500">/ 13 topics</span>
                         </div>
-                        <p class="mt-1 text-xs text-amber-900/80">+3 Quant · +7 Logic · +5 Verbal</p>
+                        <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+                            <div id="secVerbalBar" class="h-full bg-indigo-600 transition-all duration-300 rounded-full" style="width: 0%"></div>
+                        </div>
                     </div>
+                </div>
 
-                    <div class="rounded-xl bg-teal-50/70 border border-teal-200/80 p-4">
-                        <div class="text-xs font-semibold text-teal-800 uppercase tracking-wider">Your Live To-Do
-                            Progress</div>
-                        <div class="mt-1 flex items-baseline gap-2">
-                            <span id="kpiCompletedCount"
-                                class="text-2xl sm:text-3xl font-extrabold text-teal-800">0</span>
-                            <span id="kpiCompletedPct" class="text-xs font-bold text-teal-700">(0% Complete)</span>
-                        </div>
-                        <p id="kpiRemainingText" class="mt-1 text-xs text-teal-900/80">62 topics remaining in 6-week
-                            plan</p>
+                <!-- Weekly Linear Progress Strip -->
+                <div class="mb-7">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-stone-500">🗓️ Weekly Progress (Click to jump)</h3>
                     </div>
+                    <div id="weeklyProgressStrip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div class="rounded-xl border border-stone-200/80 bg-[#FAF8F5]/60 p-4 sm:p-5 flex flex-col">
                         <div class="mb-3">
-                            <h3 class="text-sm sm:text-base font-bold text-stone-900">Original Syllabus vs. Discovered
-                                Gaps by Section</h3>
-                            <p class="text-xs text-stone-500 mt-0.5">Shows why Logical Reasoning (+7) and Verbal (+5)
-                                need the most extra coverage alongside your 47 topics.</p>
+                            <h3 class="text-sm sm:text-base font-bold text-stone-900">Progress by Section</h3>
+                            <p class="text-xs text-stone-500 mt-0.5">Completed vs remaining across all 62 topics.</p>
                         </div>
                         <div class="chart-container my-auto">
                             <canvas id="coverageChart"></canvas>
@@ -267,17 +302,14 @@
                     <div class="rounded-xl border border-stone-200/80 bg-[#FAF8F5]/60 p-4 sm:p-5 flex flex-col">
                         <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
                             <div>
-                                <h3 class="text-sm sm:text-base font-bold text-stone-900">Live To-Do Completion &
-                                    Priority Breakdown</h3>
-                                <p class="text-xs text-stone-500 mt-0.5">Updates automatically as you check off topics
-                                    in the 6-Week Guide or Master List.</p>
+                                <h3 class="text-sm sm:text-base font-bold text-stone-900">Overall Completion</h3>
+                                <p class="text-xs text-stone-500 mt-0.5">Updates live as you check off topics.</p>
                             </div>
                             <div class="inline-flex rounded-lg bg-stone-200/80 p-0.5 text-xs font-semibold">
                                 <button type="button" id="chartModeProgress"
                                     class="px-2.5 py-1 rounded-md bg-white text-stone-900 shadow-sm transition">Progress</button>
                                 <button type="button" id="chartModePriority"
-                                    class="px-2.5 py-1 rounded-md text-stone-600 hover:text-stone-900 transition">Priority
-                                    Mix</button>
+                                    class="px-2.5 py-1 rounded-md text-stone-600 hover:text-stone-900 transition">Priority</button>
                             </div>
                         </div>
                         <div class="chart-container my-auto">
@@ -297,11 +329,8 @@
                     <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 tracking-tight">6-Week Master Study
                         Guide (Every Single Topic Included)</h2>
                     <p class="mt-2 text-sm text-stone-600 leading-relaxed">
-                        All <strong>62 topics</strong>—both your 47 original topics and the 15 newly discovered
-                        high-yield topics—are paced smoothly across <strong>6 weeks (42 days)</strong> at 1 to 3 topics
-                        per day so you can complete lessons, all 4 practice sets, and mock tests without burnout. Check
-                        off each topic as you finish; your progress synchronizes automatically with the master checklist
-                        below.
+                        All <strong>62 topics</strong> are paced smoothly across <strong>6 weeks (42 days)</strong> at 1 to 3 topics
+                        per day. Check off each topic as you finish — your progress updates everywhere in real time.
                     </p>
                 </div>
 
@@ -356,9 +385,8 @@
                         <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 tracking-tight">All 62 TCS NQT
                             Topics: Complete To-Do & Lesson Inspector</h2>
                         <p class="mt-2 text-sm text-stone-600 leading-relaxed">
-                            Filter by section, inspect newly discovered gaps versus your original list, or search any
-                            topic to view its exact practice target, assigned week & day, and exam priority. Click any
-                            row to expand its study note or check its To-Do box.
+                            Filter by section, priority, or status, or search any topic to view its practice target,
+                            assigned week & day, and study note.
                         </p>
                     </div>
                     <div class="w-full lg:w-72">
@@ -386,17 +414,10 @@
                     </div>
 
                     <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 text-xs">
-                        <select id="originFilter"
-                            class="w-full sm:w-auto rounded-lg border border-stone-300 bg-white px-2.5 py-2 sm:py-1.5 font-semibold text-stone-700 focus:outline-none focus:border-teal-700">
-                            <option value="all">Origin: All (47 Orig + 15 New)</option>
-                            <option value="new">✨ Newly Discovered Gaps Only (15)</option>
-                            <option value="original">📋 Original List Topics Only (47)</option>
-                        </select>
-
                         <select id="priorityFilter"
                             class="w-full sm:w-auto rounded-lg border border-stone-300 bg-white px-2.5 py-2 sm:py-1.5 font-semibold text-stone-700 focus:outline-none focus:border-teal-700">
                             <option value="all">Priority: All Tiers</option>
-                            <option value="critical">🔥 Critical Gap / High PYQ</option>
+                            <option value="critical">🔥 Critical / High PYQ</option>
                             <option value="core">📘 Core Foundation</option>
                             <option value="advanced">🚀 Advanced (Digital / Prime)</option>
                             <option value="conditional">⏸️ Conditional / Low Priority</option>
@@ -404,8 +425,8 @@
 
                         <select id="statusFilter"
                             class="w-full sm:w-auto rounded-lg border border-stone-300 bg-white px-2.5 py-2 sm:py-1.5 font-semibold text-stone-700 focus:outline-none focus:border-teal-700">
-                            <option value="all">Status: All To-Dos</option>
-                            <option value="pending">⬜ Pending To-Do</option>
+                            <option value="all">Status: All</option>
+                            <option value="pending">⬜ Pending</option>
                             <option value="done">✅ Completed</option>
                         </select>
 
@@ -504,8 +525,7 @@
     <footer class="border-t border-stone-200 bg-white mt-12 py-6">
         <div
             class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
-            <p>TCS NQT Master Syllabus Audit & 6-Week Interactive Study Guide · Covers all 47 Original + 15 Discovered
-                Topics.</p>
+            <p>TCS NQT Planner · 62-Topic Interactive Study Guide (6 Weeks / 42 Days).</p>
             <p class="font-semibold text-stone-600">Progress saves locally and syncs live across devices when signed in.</p>
         </div>
     </footer>
@@ -661,11 +681,15 @@
 
         function setSyncBadge(text, isError = false) {
             const badge = document.getElementById("syncStatusBadge");
+            const textEl = document.getElementById("syncStatusText");
             if (!badge) return;
-            badge.textContent = text;
+            const dot = badge.querySelector("span");
+            badge.title = text;
+            if (textEl) textEl.textContent = text;
             badge.className = isError
-                ? "px-2 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700"
-                : "px-2 py-1 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800";
+                ? "inline-flex items-center gap-1 px-2 h-8 rounded-lg text-[11px] font-bold bg-rose-100 text-rose-700 whitespace-nowrap"
+                : "inline-flex items-center gap-1 px-2 h-8 rounded-lg text-[11px] font-bold bg-teal-100 text-teal-800 whitespace-nowrap";
+            if (dot) dot.className = isError ? "w-1.5 h-1.5 rounded-full bg-rose-600" : "w-1.5 h-1.5 rounded-full bg-teal-600";
         }
 
         function updateAuthUI() {
@@ -844,21 +868,94 @@
             updateAllUI();
         }
 
+        function cleanNote(note) {
+            return (note || "").replace(/^NEWLY ADDED GAP:\s*/i, "");
+        }
+
+        function renderWeeklyProgressStrip() {
+            const strip = document.getElementById("weeklyProgressStrip");
+            if (!strip) return;
+            const weekLabels = [
+                "Quant Core",
+                "Quant & DI",
+                "Quant Adv",
+                "Logic Core",
+                "Visual & Gram",
+                "Verbal & Mock"
+            ];
+            strip.innerHTML = [1, 2, 3, 4, 5, 6].map(w => {
+                const wTopics = TOPICS_DATA.filter(t => t.week === w);
+                const wDone = wTopics.filter(t => completedSet.has(t.id)).length;
+                const wPct = Math.round((wDone / wTopics.length) * 100);
+                const isDone = wDone === wTopics.length;
+                return `
+                    <button type="button" data-jump-week="${w}"
+                        class="text-left rounded-xl border p-2.5 transition ${isDone ? "bg-teal-50 border-teal-300" : "bg-[#FAF8F5] border-stone-200/90 hover:border-teal-500/60"}">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-extrabold text-stone-900">W${w}</span>
+                            <span class="text-[10px] font-bold ${isDone ? "text-teal-700" : "text-stone-500"}">${wDone}/${wTopics.length} (${wPct}%)</span>
+                        </div>
+                        <div class="text-[10px] text-stone-500 truncate mb-1.5">${weekLabels[w - 1]}</div>
+                        <div class="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden">
+                            <div class="h-full bg-teal-700 transition-all duration-300 rounded-full" style="width: ${wPct}%"></div>
+                        </div>
+                    </button>
+                `;
+            }).join("");
+
+            strip.querySelectorAll("[data-jump-week]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const week = btn.dataset.jumpWeek;
+                    state.weekFilter = week;
+                    state.dayFilter = "all";
+                    document.getElementById("daySelectFilter").value = "all";
+                    document.querySelectorAll(".week-filter-btn").forEach(b => {
+                        b.className = b.dataset.week === week
+                            ? "week-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-900 text-white transition whitespace-nowrap shrink-0"
+                            : "week-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition whitespace-nowrap shrink-0";
+                    });
+                    renderRoadmap();
+                    document.getElementById("roadmap").scrollIntoView({ behavior: "smooth" });
+                });
+            });
+        }
+
         function updateHeaderAndKPIs() {
             const total = TOPICS_DATA.length;
             const done = completedSet.size;
             const pct = Math.round((done / total) * 100);
             const remaining = total - done;
 
-            document.getElementById("mobileProgressBadge").textContent = `${done} / ${total} Done`;
-            document.getElementById("headerProgressText").textContent = `${done} / ${total} (${pct}%)`;
+            document.getElementById("mobileProgressBadge").textContent = `${done}/${total}`;
+            document.getElementById("headerProgressText").textContent = `${done}/${total} (${pct}%)`;
             document.getElementById("headerProgressBar").style.width = `${pct}%`;
 
             document.getElementById("kpiCompletedCount").textContent = `${done}`;
-            document.getElementById("kpiCompletedPct").textContent = `(${pct}% Complete)`;
+            document.getElementById("kpiCompletedPct").textContent = `${pct}%`;
             document.getElementById("kpiRemainingText").textContent = remaining === 0
-                ? "🎉 All 62 topics completed!"
-                : `${remaining} topics remaining in 6-week plan`;
+                ? "🎉 All done!"
+                : `${remaining} left`;
+            const totalBar = document.getElementById("totalProgressBar");
+            if (totalBar) totalBar.style.width = `${pct}%`;
+
+            // Section-wise linear bars
+            [
+                { key: "quant", countId: "secQuantCount", pctId: "secQuantPct", barId: "secQuantBar" },
+                { key: "logical", countId: "secLogicalCount", pctId: "secLogicalPct", barId: "secLogicalBar" },
+                { key: "verbal", countId: "secVerbalCount", pctId: "secVerbalPct", barId: "secVerbalBar" }
+            ].forEach(sec => {
+                const secTopics = TOPICS_DATA.filter(t => t.section === sec.key);
+                const secDone = secTopics.filter(t => completedSet.has(t.id)).length;
+                const secPct = Math.round((secDone / secTopics.length) * 100);
+                const cEl = document.getElementById(sec.countId);
+                const pEl = document.getElementById(sec.pctId);
+                const bEl = document.getElementById(sec.barId);
+                if (cEl) cEl.textContent = `${secDone}`;
+                if (pEl) pEl.textContent = `${secPct}%`;
+                if (bEl) bEl.style.width = `${secPct}%`;
+            });
+
+            renderWeeklyProgressStrip();
         }
 
         function initCharts() {
@@ -873,15 +970,15 @@
                     ],
                     datasets: [
                         {
-                            label: "Your Original List (47)",
-                            data: [25, 14, 8],
+                            label: "Completed",
+                            data: [0, 0, 0],
                             backgroundColor: "#0F766E",
                             borderRadius: 6
                         },
                         {
-                            label: "Newly Discovered Gaps (+15)",
-                            data: [3, 7, 5],
-                            backgroundColor: "#D97706",
+                            label: "Remaining",
+                            data: [28, 21, 13],
+                            backgroundColor: "#CBD5E1",
                             borderRadius: 6
                         }
                     ]
@@ -912,10 +1009,10 @@
             progressChartInstance = new Chart(progCtx, {
                 type: "doughnut",
                 data: {
-                    labels: ["Completed To-Dos", "Pending Original", "Pending New Gaps"],
+                    labels: ["Completed", "Remaining"],
                     datasets: [{
-                        data: [0, 47, 15],
-                        backgroundColor: ["#0F766E", "#CBD5E1", "#F59E0B"],
+                        data: [0, 62],
+                        backgroundColor: ["#0F766E", "#CBD5E1"],
                         borderWidth: 2,
                         borderColor: "#FFFFFF"
                     }]
@@ -971,24 +1068,22 @@
         }
 
         function updateProgressChart() {
+            if (coverageChartInstance) {
+                const sections = ["quant", "logical", "verbal"];
+                const doneArr = sections.map(s => TOPICS_DATA.filter(t => t.section === s && completedSet.has(t.id)).length);
+                const remArr = sections.map(s => TOPICS_DATA.filter(t => t.section === s && !completedSet.has(t.id)).length);
+                coverageChartInstance.data.datasets[0].data = doneArr;
+                coverageChartInstance.data.datasets[1].data = remArr;
+                coverageChartInstance.update();
+            }
+
             if (!progressChartInstance) return;
             if (state.chartMode === "progress") {
                 const doneCount = completedSet.size;
-                let pendingOrig = 0;
-                let pendingNew = 0;
-                TOPICS_DATA.forEach(t => {
-                    if (!completedSet.has(t.id)) {
-                        if (t.origin === "original") pendingOrig++;
-                        else pendingNew++;
-                    }
-                });
-                progressChartInstance.data.labels = [
-                    wrapLabel("Completed Topics"),
-                    wrapLabel("Pending Original"),
-                    wrapLabel("Pending New Gaps")
-                ];
-                progressChartInstance.data.datasets[0].data = [doneCount, pendingOrig, pendingNew];
-                progressChartInstance.data.datasets[0].backgroundColor = ["#0F766E", "#CBD5E1", "#F59E0B"];
+                const remCount = TOPICS_DATA.length - doneCount;
+                progressChartInstance.data.labels = ["Completed", "Remaining"];
+                progressChartInstance.data.datasets[0].data = [doneCount, remCount];
+                progressChartInstance.data.datasets[0].backgroundColor = ["#0F766E", "#CBD5E1"];
             } else {
                 const counts = { critical: 0, core: 0, advanced: 0, conditional: 0 };
                 TOPICS_DATA.forEach(t => { counts[t.priority]++; });
@@ -1082,11 +1177,8 @@
                 const topicsHtml = dayTopics.map(t => {
                     const checked = completedSet.has(t.id);
                     const secMeta = getSectionMeta(t.section);
-                    const originBadge = t.origin === "new"
-                        ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200">NEW GAP</span>`
-                        : `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-stone-100 text-stone-500">ORIG</span>`;
                     const prioTag = t.priority === "conditional"
-                        ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-stone-200/80 text-stone-600">Low/Cond</span>`
+                        ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-stone-200/80 text-stone-600">Low</span>`
                         : t.priority === "advanced"
                             ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-indigo-100 text-indigo-700">Adv</span>`
                             : "";
@@ -1100,7 +1192,6 @@
             </div>
             <div class="flex flex-wrap items-center gap-1.5 mt-1">
               <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${secMeta.badge}">${secMeta.label}</span>
-              ${originBadge}
               ${prioTag}
               <span class="text-[11px] text-stone-500 truncate">${t.practice}</span>
             </div>
@@ -1196,20 +1287,16 @@
           </div>
           <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
             <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${secMeta.badge}">${secMeta.label}</span>
-            ${t.origin === "new"
-                        ? `<span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200">✨ New Gap</span>`
-                        : `<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-white text-stone-600 border border-stone-200">Original</span>`
-                    }
             <span class="px-2 py-0.5 rounded text-[10px] font-semibold border ${prioMeta.badge}">${prioMeta.label}</span>
           </div>
           ${isExpanded ? `
             <div class="mt-2.5 pt-2.5 border-t border-stone-200/80 text-xs space-y-1 text-stone-600">
               <div><strong class="text-stone-800">📘 Lesson:</strong> ${t.lesson}</div>
-              <div><strong class="text-stone-800">🎯 Target Practice:</strong> ${t.practice}</div>
-              <div><strong class="text-stone-800">📌 Exam Audit Note:</strong> ${t.note}</div>
+              <div><strong class="text-stone-800">🎯 Practice:</strong> ${t.practice}</div>
+              <div><strong class="text-stone-800">📌 Note:</strong> ${cleanNote(t.note)}</div>
             </div>
           ` : `
-            <p class="mt-1.5 text-xs text-stone-500 line-clamp-1">${t.note}</p>
+            <p class="mt-1.5 text-xs text-stone-500 line-clamp-1">${cleanNote(t.note)}</p>
           `}
         </div>
       </div>
@@ -1354,11 +1441,6 @@
                 });
             });
 
-            document.getElementById("originFilter").addEventListener("change", (e) => {
-                state.originFilter = e.target.value;
-                renderMasterTopicsList();
-            });
-
             document.getElementById("priorityFilter").addEventListener("change", (e) => {
                 state.priorityFilter = e.target.value;
                 renderMasterTopicsList();
@@ -1389,6 +1471,31 @@
             });
         }
 
+        function initPWA() {
+            if ("serviceWorker" in navigator) {
+                navigator.serviceWorker.register("./sw.js").catch(() => { });
+            }
+
+            let deferredPrompt = null;
+            const installBtn = document.getElementById("pwaInstallBtn");
+            if (!installBtn) return;
+
+            window.addEventListener("beforeinstallprompt", (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+            });
+
+            installBtn.addEventListener("click", async () => {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    await deferredPrompt.userChoice;
+                    deferredPrompt = null;
+                } else {
+                    alert("To install TCS NQT Planner as an app:\n• Desktop Chrome/Edge: click the install icon in the address bar.\n• Android Chrome: tap Menu (⋮) → Install app.\n• iPhone Safari: tap Share → Add to Home Screen.");
+                }
+            });
+        }
+
         document.addEventListener("DOMContentLoaded", () => {
             populateDayDropdown();
             initCharts();
@@ -1396,6 +1503,7 @@
             renderFormulaGrid();
             bindEvents();
             initFirebaseAuth();
+            initPWA();
             updateAllUI();
         });
     </script>
