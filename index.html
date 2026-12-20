@@ -211,70 +211,70 @@
                             class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200 mb-1.5">🎯
                             2026–2027 TCS NQT</span>
                         <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 tracking-tight">Progress Dashboard</h2>
-                        <p class="mt-1 text-xs sm:text-sm text-stone-500">One unified 62-topic syllabus across 6 weeks — track total, section, and weekly completion live.</p>
+                        <p class="mt-1 text-xs sm:text-sm text-stone-700 font-medium">One unified 62-topic syllabus across 6 weeks — track total, section, and weekly completion live.</p>
                     </div>
                     <button id="checkLowPriorityBtn" type="button" title="Mark 8 conditional/low-priority topics done"
-                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-stone-300 bg-stone-50 hover:bg-stone-100 text-xs font-bold text-stone-700 transition self-start sm:self-auto whitespace-nowrap">
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-stone-300 bg-stone-100 hover:bg-stone-200 text-xs font-bold text-stone-900 transition self-start sm:self-auto whitespace-nowrap shadow-sm">
                         ⏭️ <span>Skip 8 Low-Priority</span>
                     </button>
                 </div>
 
                 <!-- Overall Linear Progress Bar -->
-                <div class="rounded-xl bg-teal-50/70 border border-teal-200/80 p-4 mb-5">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div class="rounded-xl bg-teal-50 border border-teal-300 p-4 mb-5 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                         <div class="flex items-center gap-2">
-                            <span class="text-sm font-extrabold text-teal-900">📈 Total Syllabus Progress</span>
-                            <span id="kpiCompletedPct" class="px-2 py-0.5 rounded-full text-xs font-bold bg-teal-700 text-white">0%</span>
+                            <span class="text-sm font-extrabold text-stone-900">📈 Total Syllabus Progress</span>
+                            <span id="kpiCompletedPct" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-teal-700 text-white shadow-sm">0%</span>
                         </div>
-                        <div class="text-xs font-bold text-teal-900">
-                            <span id="kpiCompletedCount">0</span> / 62 done · <span id="kpiRemainingText" class="text-teal-700">62 left</span>
+                        <div class="text-xs sm:text-sm font-extrabold text-stone-900">
+                            <span id="kpiCompletedCount">0</span> / 62 done · <span id="kpiRemainingText" class="text-teal-800">62 left</span>
                         </div>
                     </div>
-                    <div class="w-full h-3 bg-white/90 rounded-full overflow-hidden border border-teal-200/70">
-                        <div id="totalProgressBar" class="h-full bg-teal-700 transition-all duration-300 rounded-full" style="width: 0%"></div>
+                    <div class="w-full h-3.5 bg-teal-200/80 rounded-full overflow-hidden">
+                        <div id="totalProgressBar" class="h-full bg-gradient-to-r from-teal-700 to-emerald-500 transition-all duration-300 rounded-full" style="width: 0%"></div>
                     </div>
                 </div>
 
                 <!-- Section Progress KPI Cards -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6">
-                    <div class="rounded-xl bg-[#FAF8F5] border border-stone-200/80 p-4">
+                    <div class="rounded-xl bg-teal-50/70 border border-teal-300 p-4 shadow-sm">
                         <div class="flex items-center justify-between mb-1.5">
-                            <span class="text-xs font-bold text-stone-700">📐 Quantitative</span>
-                            <span id="secQuantPct" class="text-xs font-extrabold text-teal-700">0%</span>
+                            <span class="text-xs font-extrabold text-teal-900">📐 Quantitative</span>
+                            <span id="secQuantPct" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-teal-700 text-white">0%</span>
                         </div>
-                        <div class="flex items-baseline gap-1.5 mb-2">
+                        <div class="flex items-baseline gap-1.5 mb-2.5">
                             <span id="secQuantCount" class="text-2xl font-extrabold text-stone-900">0</span>
-                            <span class="text-xs font-semibold text-stone-500">/ 28 topics</span>
+                            <span class="text-xs font-bold text-teal-900/80">/ 28 topics</span>
                         </div>
-                        <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+                        <div class="w-full h-2.5 bg-teal-200/80 rounded-full overflow-hidden">
                             <div id="secQuantBar" class="h-full bg-teal-700 transition-all duration-300 rounded-full" style="width: 0%"></div>
                         </div>
                     </div>
 
-                    <div class="rounded-xl bg-[#FAF8F5] border border-stone-200/80 p-4">
+                    <div class="rounded-xl bg-amber-50/80 border border-amber-300 p-4 shadow-sm">
                         <div class="flex items-center justify-between mb-1.5">
-                            <span class="text-xs font-bold text-stone-700">🧠 Logical</span>
-                            <span id="secLogicalPct" class="text-xs font-extrabold text-amber-700">0%</span>
+                            <span class="text-xs font-extrabold text-amber-950">🧠 Logical</span>
+                            <span id="secLogicalPct" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-600 text-white">0%</span>
                         </div>
-                        <div class="flex items-baseline gap-1.5 mb-2">
+                        <div class="flex items-baseline gap-1.5 mb-2.5">
                             <span id="secLogicalCount" class="text-2xl font-extrabold text-stone-900">0</span>
-                            <span class="text-xs font-semibold text-stone-500">/ 21 topics</span>
+                            <span class="text-xs font-bold text-amber-900/80">/ 21 topics</span>
                         </div>
-                        <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+                        <div class="w-full h-2.5 bg-amber-200/80 rounded-full overflow-hidden">
                             <div id="secLogicalBar" class="h-full bg-amber-600 transition-all duration-300 rounded-full" style="width: 0%"></div>
                         </div>
                     </div>
 
-                    <div class="rounded-xl bg-[#FAF8F5] border border-stone-200/80 p-4">
+                    <div class="rounded-xl bg-indigo-50/80 border border-indigo-300 p-4 shadow-sm">
                         <div class="flex items-center justify-between mb-1.5">
-                            <span class="text-xs font-bold text-stone-700">📖 Verbal</span>
-                            <span id="secVerbalPct" class="text-xs font-extrabold text-indigo-700">0%</span>
+                            <span class="text-xs font-extrabold text-indigo-950">📖 Verbal</span>
+                            <span id="secVerbalPct" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-600 text-white">0%</span>
                         </div>
-                        <div class="flex items-baseline gap-1.5 mb-2">
+                        <div class="flex items-baseline gap-1.5 mb-2.5">
                             <span id="secVerbalCount" class="text-2xl font-extrabold text-stone-900">0</span>
-                            <span class="text-xs font-semibold text-stone-500">/ 13 topics</span>
+                            <span class="text-xs font-bold text-indigo-900/80">/ 13 topics</span>
                         </div>
-                        <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+                        <div class="w-full h-2.5 bg-indigo-200/80 rounded-full overflow-hidden">
                             <div id="secVerbalBar" class="h-full bg-indigo-600 transition-all duration-300 rounded-full" style="width: 0%"></div>
                         </div>
                     </div>
@@ -283,7 +283,7 @@
                 <!-- Weekly Linear Progress Strip -->
                 <div class="mb-7">
                     <div class="flex items-center justify-between mb-2.5">
-                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-stone-500">🗓️ Weekly Progress (Click to jump)</h3>
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-stone-800">🗓️ Weekly Progress (Click to jump)</h3>
                     </div>
                     <div id="weeklyProgressStrip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
                 </div>
@@ -890,13 +890,13 @@
                 const isDone = wDone === wTopics.length;
                 return `
                     <button type="button" data-jump-week="${w}"
-                        class="text-left rounded-xl border p-2.5 transition ${isDone ? "bg-teal-50 border-teal-300" : "bg-[#FAF8F5] border-stone-200/90 hover:border-teal-500/60"}">
+                        class="text-left rounded-xl border p-3 transition shadow-sm ${isDone ? "bg-teal-100 border-teal-500" : "bg-[#FAF8F5] border-stone-300 hover:border-teal-600 hover:bg-teal-50/40"}">
                         <div class="flex items-center justify-between mb-1">
                             <span class="text-xs font-extrabold text-stone-900">W${w}</span>
-                            <span class="text-[10px] font-bold ${isDone ? "text-teal-700" : "text-stone-500"}">${wDone}/${wTopics.length} (${wPct}%)</span>
+                            <span class="text-[11px] font-extrabold ${isDone ? "text-teal-800" : "text-stone-700"}">${wDone}/${wTopics.length} (${wPct}%)</span>
                         </div>
-                        <div class="text-[10px] text-stone-500 truncate mb-1.5">${weekLabels[w - 1]}</div>
-                        <div class="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden">
+                        <div class="text-[11px] font-semibold text-stone-600 truncate mb-2">${weekLabels[w - 1]}</div>
+                        <div class="w-full h-2 bg-stone-300/80 rounded-full overflow-hidden">
                             <div class="h-full bg-teal-700 transition-all duration-300 rounded-full" style="width: ${wPct}%"></div>
                         </div>
                     </button>
