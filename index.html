@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TCS NQT Master Syllabus Audit & 6-Week Interactive Planner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Firebase SDK (Auth + Cloud Firestore) -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <!-- Generated from .env (run: npm run build) -->
+    <script src="./env-config.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FAF8F5;
+            color: #1C1917;
+        }
+
+        .font-mono-code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 560px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 270px;
+            max-height: 320px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+        .custom-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 1.25rem;
+            height: 1.25rem;
+            border: 2px solid #A8A29E;
+            border-radius: 0.375rem;
+            background-color: #FFFFFF;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease-in-out;
+            flex-shrink: 0;
+        }
+
+        .custom-checkbox:hover {
+            border-color: #0F766E;
+        }
+
+        .custom-checkbox:checked {
+            background-color: #0F766E;
+            border-color: #0F766E;
+        }
+
+        .custom-checkbox:checked::after {
+            content: "✓";
+            color: #FFFFFF;
+            font-size: 0.85rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-teal-100 selection:text-teal-900 overflow-x-hidden">
+
+    <!-- Chosen Palette: Warm Alabaster & Deep Teal Harmony (#FAF8F5 warm sand/alabaster background, #FFFFFF crisp card surfaces, #1C1917 deep charcoal text, #0F766E deep teal primary accent for mastery/completion, #D97706 warm amber highlight for newly discovered critical syllabus gaps, and #4338CA indigo accent for Digital/Prime advanced topics). -->
+
+    <!-- Application Structure Plan: The SPA maintains the exact four-section architecture optimized for progressive comprehension and daily execution: (1) Executive Coverage Dashboard with live KPI metrics and two Chart.js visualizations comparing original vs. missing topics and live completion status; (2) Interactive 6-Week (42-Day) Master Study Guide scheduling ALL 62 topics (both the 47 original topics and 15 newly identified gaps) into balanced daily study modules across Weeks 1–6 with interactive To-Do checkboxes; (3) Complete 62-Topic Master Syllabus & To-Do Tracker with multi-dimensional filtering (section, origin, priority, completion state, search) and expandable lesson/practice guidance; and (4) Exam-Day Nuances & PYQ Formula Vault featuring an interactive 2026-2027 vs. Traditional Verbal Pattern switcher, a 190-minute exam time-allocation chart, and verified PYQ shortcut cards. All To-Do checkboxes synchronize across sections in real time and persist via localStorage. -->
+
+    <!-- Visualization & Content Choices:
+1. Syllabus Gap Comparison (Stacked Bar Chart - Chart.js Canvas): Compares user's 47 original topics against the 15 newly discovered topics across Quant (25+3), Logical (14+7), and Verbal (8+5) to visually justify why Verbal and Reasoning require the largest additions.
+2. Live Readiness & Priority Doughnut (Doughnut Chart - Chart.js Canvas): Dynamically reflects real-time To-Do completion progress across sections as the user checks off topics in either the 6-Week Guide or the Master List.
+3. TCS NQT 190-Minute Exam Blueprint (Horizontal Bar Chart - Chart.js Canvas): Visualizes section-by-section time pressure across Part A Foundation (75-76m) and Part B Advanced (115m) to reinforce pacing rules (e.g., 25s/question Verbal timer and FUB questions).
+4. Interactive 6-Week Planner & 62-Topic To-Do Engine (HTML/Tailwind + Vanilla JS): Replaces static tables with synchronized interactive task cards, week/day pills, progress bars, and verbal-format toggles without using any SVG or Mermaid graphics. -->
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-stone-200/90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <span
+                            class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-teal-700 text-white font-bold text-lg shadow-sm">🎯</span>
+                        <div>
+                            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-stone-900 leading-tight">
+                                TCS NQT Master Syllabus & 6-Week Planner</h1>
+                            <p class="text-xs text-stone-500">All 47 Original + 15 Newly Audited Topics (62 Total
+                                To-Dos)</p>
+                        </div>
+                    </div>
+                    <div class="md:hidden text-right">
+                        <span id="mobileProgressBadge"
+                            class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-800">0
+                            / 62 Done</span>
+                    </div>
+                </div>
+
+                <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1">
+                    <a href="#overview"
+                        class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-stone-700 hover:bg-stone-200/70 transition whitespace-nowrap">📊
+                        Audit Overview</a>
+                    <a href="#roadmap"
+                        class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-teal-700 text-white hover:bg-teal-800 transition whitespace-nowrap shadow-sm">🗓️
+                        6-Week To-Do Guide</a>
+                    <a href="#syllabus"
+                        class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-stone-700 hover:bg-stone-200/70 transition whitespace-nowrap">✅
+                        All 62 Topics</a>
+                    <a href="#strategy"
+                        class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-stone-700 hover:bg-stone-200/70 transition whitespace-nowrap">⚡
+                        PYQ Formulas & Rules</a>
+                </nav>
+
+                <div class="hidden md:flex items-center gap-3">
+                    <div class="w-36">
+                        <div class="flex justify-between text-[11px] font-bold text-stone-600 mb-1">
+                            <span>Mastery</span>
+                            <span id="headerProgressText">0 / 62 (0%)</span>
+                        </div>
+                        <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+                            <div id="headerProgressBar" class="h-full bg-teal-700 transition-all duration-300"
+                                style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <button id="resetProgressBtn" type="button" title="Reset all completed checkboxes"
+                        class="px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white text-xs font-semibold text-stone-600 hover:bg-stone-100 hover:text-stone-900 transition">↺
+                        Reset</button>
+                    <button id="authSignInBtn" type="button"
+                        class="px-3 py-1.5 rounded-lg bg-stone-900 text-white text-xs font-semibold hover:bg-stone-800 transition whitespace-nowrap shadow-sm">
+                        Sign in to Sync
+                    </button>
+                    <div id="authUserPanel" class="hidden items-center gap-2">
+                        <span id="syncStatusBadge"
+                            class="px-2 py-1 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800">Synced</span>
+                        <span id="authUserName" class="text-xs font-semibold text-stone-700 max-w-[110px] truncate"></span>
+                        <button id="authSignOutBtn" type="button"
+                            class="px-2 py-1 rounded-lg border border-stone-300 bg-white text-xs font-semibold text-stone-600 hover:bg-stone-100 transition">
+                            Sign out
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-12">
+
+        <section id="overview" class="scroll-mt-24 space-y-6">
+            <div class="bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-7 shadow-sm">
+                <div
+                    class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-stone-100 pb-5 mb-6">
+                    <div class="max-w-3xl">
+                        <span
+                            class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 mb-2">📌
+                            2026–2027 TCS NQT Syllabus Audit</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 tracking-tight">Executive Coverage
+                            Audit & Live Readiness Dashboard</h2>
+                        <p class="mt-2 text-sm text-stone-600 leading-relaxed">
+                            This dashboard synthesizes your original <strong>47-topic list</strong> against 2024–2026
+                            TCS NQT previous year papers and the updated 2026–2027 hiring pattern. While your
+                            Quantitative list is nearly complete (needing only 3 additions), Logical Reasoning requires
+                            7 visual/analytical additions and Verbal Ability requires 5 format-specific
+                            additions—bringing your complete master checklist to <strong>62 interactive topics</strong>
+                            spread across a balanced 6-week plan.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 shrink-0">
+                        <button id="checkLowPriorityBtn" type="button"
+                            class="px-3.5 py-2 rounded-xl border border-stone-300 bg-stone-50 hover:bg-stone-100 text-xs font-bold text-stone-700 transition">
+                            ⏭️ Mark 8 Conditional/Low-Priority Done
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8">
+                    <div class="rounded-xl bg-[#FAF8F5] border border-stone-200/80 p-4">
+                        <div class="text-xs font-semibold text-stone-500 uppercase tracking-wider">Complete Master List
+                        </div>
+                        <div class="mt-1 flex items-baseline gap-2">
+                            <span class="text-2xl sm:text-3xl font-extrabold text-stone-900">62</span>
+                            <span class="text-xs font-semibold text-teal-700">Total Topics</span>
+                        </div>
+                        <p class="mt-1 text-xs text-stone-500">28 Quant · 21 Logic · 13 Verbal</p>
+                    </div>
+
+                    <div class="rounded-xl bg-[#FAF8F5] border border-stone-200/80 p-4">
+                        <div class="text-xs font-semibold text-stone-500 uppercase tracking-wider">Your Original List
+                        </div>
+                        <div class="mt-1 flex items-baseline gap-2">
+                            <span class="text-2xl sm:text-3xl font-extrabold text-teal-700">47</span>
+                            <span class="text-xs font-semibold text-stone-600">Retained</span>
+                        </div>
+                        <p class="mt-1 text-xs text-stone-500">All 47 included in 6-week plan</p>
+                    </div>
+
+                    <div class="rounded-xl bg-amber-50/70 border border-amber-200/80 p-4">
+                        <div class="text-xs font-semibold text-amber-800 uppercase tracking-wider">Newly Discovered Gaps
+                        </div>
+                        <div class="mt-1 flex items-baseline gap-2">
+                            <span class="text-2xl sm:text-3xl font-extrabold text-amber-700">+15</span>
+                            <span class="text-xs font-semibold text-amber-800">Added</span>
+                        </div>
+                        <p class="mt-1 text-xs text-amber-900/80">+3 Quant · +7 Logic · +5 Verbal</p>
+                    </div>
+
+                    <div class="rounded-xl bg-teal-50/70 border border-teal-200/80 p-4">
+                        <div class="text-xs font-semibold text-teal-800 uppercase tracking-wider">Your Live To-Do
+                            Progress</div>
+                        <div class="mt-1 flex items-baseline gap-2">
+                            <span id="kpiCompletedCount"
+                                class="text-2xl sm:text-3xl font-extrabold text-teal-800">0</span>
+                            <span id="kpiCompletedPct" class="text-xs font-bold text-teal-700">(0% Complete)</span>
+                        </div>
+                        <p id="kpiRemainingText" class="mt-1 text-xs text-teal-900/80">62 topics remaining in 6-week
+                            plan</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="rounded-xl border border-stone-200/80 bg-[#FAF8F5]/60 p-4 sm:p-5 flex flex-col">
+                        <div class="mb-3">
+                            <h3 class="text-sm sm:text-base font-bold text-stone-900">Original Syllabus vs. Discovered
+                                Gaps by Section</h3>
+                            <p class="text-xs text-stone-500 mt-0.5">Shows why Logical Reasoning (+7) and Verbal (+5)
+                                need the most extra coverage alongside your 47 topics.</p>
+                        </div>
+                        <div class="chart-container my-auto">
+                            <canvas id="coverageChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl border border-stone-200/80 bg-[#FAF8F5]/60 p-4 sm:p-5 flex flex-col">
+                        <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="text-sm sm:text-base font-bold text-stone-900">Live To-Do Completion &
+                                    Priority Breakdown</h3>
+                                <p class="text-xs text-stone-500 mt-0.5">Updates automatically as you check off topics
+                                    in the 6-Week Guide or Master List.</p>
+                            </div>
+                            <div class="inline-flex rounded-lg bg-stone-200/80 p-0.5 text-xs font-semibold">
+                                <button type="button" id="chartModeProgress"
+                                    class="px-2.5 py-1 rounded-md bg-white text-stone-900 shadow-sm transition">Progress</button>
+                                <button type="button" id="chartModePriority"
+                                    class="px-2.5 py-1 rounded-md text-stone-600 hover:text-stone-900 transition">Priority
+                                    Mix</button>
+                            </div>
+                        </div>
+                        <div class="chart-container my-auto">
+                            <canvas id="progressChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="roadmap" class="scroll-mt-24 space-y-5">
+            <div class="bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-7 shadow-sm">
+                <div class="max-w-3xl mb-6">
+                    <span
+                        class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-800 mb-2">🗓️
+                        Complete 6-Week Action Plan</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 tracking-tight">6-Week Master Study
+                        Guide (Every Single Topic Included)</h2>
+                    <p class="mt-2 text-sm text-stone-600 leading-relaxed">
+                        All <strong>62 topics</strong>—both your 47 original topics and the 15 newly discovered
+                        high-yield topics—are paced smoothly across <strong>6 weeks (42 days)</strong> at 1 to 3 topics
+                        per day so you can complete lessons, all 4 practice sets, and mock tests without burnout. Check
+                        off each topic as you finish; your progress synchronizes automatically with the master checklist
+                        below.
+                    </p>
+                </div>
+
+                <div
+                    class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-stone-200/80 mb-5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" data-week="all"
+                            class="week-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-900 text-white transition">All
+                            6 Weeks (42 Days)</button>
+                        <button type="button" data-week="1"
+                            class="week-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Week
+                            1: Quant Core</button>
+                        <button type="button" data-week="2"
+                            class="week-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Week
+                            2: Quant Applied & DI</button>
+                        <button type="button" data-week="3"
+                            class="week-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Week
+                            3: Quant Adv & Geom</button>
+                        <button type="button" data-week="4"
+                            class="week-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Week
+                            4: Logic Core</button>
+                        <button type="button" data-week="5"
+                            class="week-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Week
+                            5: Visual Logic & Grammar</button>
+                        <button type="button" data-week="6"
+                            class="week-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Week
+                            6: Verbal & Recall</button>
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                        <label for="daySelectFilter" class="text-xs font-semibold text-stone-500">Jump to Day:</label>
+                        <select id="daySelectFilter"
+                            class="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-bold text-stone-800 focus:outline-none focus:border-teal-700 max-w-[230px]">
+                            <option value="all">Show Filtered Days</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="dayPillsBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-3 mb-4"></div>
+
+                <div id="daysGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
+            </div>
+        </section>
+
+        <section id="syllabus" class="scroll-mt-24 space-y-5">
+            <div class="bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-7 shadow-sm">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+                    <div class="max-w-3xl">
+                        <span
+                            class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 mb-2">✅
+                            Interactive Master Checklist</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 tracking-tight">All 62 TCS NQT
+                            Topics: Complete To-Do & Lesson Inspector</h2>
+                        <p class="mt-2 text-sm text-stone-600 leading-relaxed">
+                            Filter by section, inspect newly discovered gaps versus your original list, or search any
+                            topic to view its exact practice target, assigned week & day, and exam priority. Click any
+                            row to expand its study note or check its To-Do box.
+                        </p>
+                    </div>
+                    <div class="w-full lg:w-72">
+                        <label for="topicSearchInput" class="sr-only">Search all 62 topics</label>
+                        <input id="topicSearchInput" type="text"
+                            placeholder="🔍 Search topic (e.g. Surds, Recall, Dice)..."
+                            class="w-full rounded-xl border border-stone-300 bg-[#FAF8F5] px-3.5 py-2 text-sm text-stone-900 placeholder-stone-400 focus:bg-white focus:outline-none focus:border-teal-700">
+                    </div>
+                </div>
+
+                <div class="space-y-3 pb-5 border-b border-stone-200/80 mb-5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" data-sec="all"
+                            class="sec-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-teal-700 text-white shadow-sm transition">All
+                            Sections (62)</button>
+                        <button type="button" data-sec="quant"
+                            class="sec-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">📐
+                            Quantitative (28)</button>
+                        <button type="button" data-sec="logical"
+                            class="sec-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">🧠
+                            Logical Reasoning (21)</button>
+                        <button type="button" data-sec="verbal"
+                            class="sec-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">📖
+                            Verbal Ability (13)</button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                        <select id="originFilter"
+                            class="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 font-semibold text-stone-700 focus:outline-none focus:border-teal-700">
+                            <option value="all">Origin: All (47 Orig + 15 New)</option>
+                            <option value="new">✨ Newly Discovered Gaps Only (15)</option>
+                            <option value="original">📋 Original List Topics Only (47)</option>
+                        </select>
+
+                        <select id="priorityFilter"
+                            class="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 font-semibold text-stone-700 focus:outline-none focus:border-teal-700">
+                            <option value="all">Priority: All Tiers</option>
+                            <option value="critical">🔥 Critical Gap / High PYQ</option>
+                            <option value="core">📘 Core Foundation</option>
+                            <option value="advanced">🚀 Advanced (Digital / Prime)</option>
+                            <option value="conditional">⏸️ Conditional / Low Priority</option>
+                        </select>
+
+                        <select id="statusFilter"
+                            class="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 font-semibold text-stone-700 focus:outline-none focus:border-teal-700">
+                            <option value="all">Status: All To-Dos</option>
+                            <option value="pending">⬜ Pending To-Do</option>
+                            <option value="done">✅ Completed</option>
+                        </select>
+
+                        <span id="filteredCountLabel" class="ml-auto font-bold text-stone-500">Showing 62 of 62
+                            topics</span>
+                    </div>
+                </div>
+
+                <div id="masterTopicsList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            </div>
+        </section>
+
+        <section id="strategy" class="scroll-mt-24 space-y-6">
+            <div class="bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-7 shadow-sm space-y-8">
+                <div class="max-w-3xl">
+                    <span
+                        class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-stone-200 text-stone-800 mb-2">⚡
+                        Exam-Day Blueprint & PYQ Shortcuts</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900 tracking-tight">Exam-Day Nuances &
+                        High-Yield PYQ Formula Vault</h2>
+                    <p class="mt-2 text-sm text-stone-600 leading-relaxed">
+                        Beyond topic coverage, clearing TCS NQT requires preparing for two critical structural rules:
+                        verifying which <strong>Verbal pattern</strong> your exam email specifies, and practicing
+                        <strong>Fill-Up-the-Box (FUB)</strong> questions without multiple-choice options for Part B
+                        Advanced. Use the interactive pattern switcher and formula vault below for rapid revision.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                    <div
+                        class="lg:col-span-7 rounded-xl border border-stone-200 bg-[#FAF8F5] p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                                <h3 class="text-base font-extrabold text-stone-900">1. Dual Verbal Pattern Switcher
+                                    (25–26 Mins)</h3>
+                                <div class="inline-flex rounded-lg bg-stone-200 p-0.5 text-xs font-bold">
+                                    <button type="button" id="verbalNewBtn"
+                                        class="px-3 py-1 rounded-md bg-teal-700 text-white shadow-sm transition">2026–2027
+                                        Hiring</button>
+                                    <button type="button" id="verbalOldBtn"
+                                        class="px-3 py-1 rounded-md text-stone-700 hover:text-stone-900 transition">Traditional
+                                        / Paid iON</button>
+                                </div>
+                            </div>
+                            <div id="verbalPatternCard" class="space-y-3 text-sm text-stone-700"></div>
+                        </div>
+
+                        <div
+                            class="mt-5 pt-4 border-t border-stone-200/80 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <div class="rounded-lg bg-white p-3 border border-stone-200">
+                                <div class="font-bold text-indigo-800 mb-1">2. Fill-Up-the-Box (FUB) Alert</div>
+                                <p class="text-stone-600 leading-relaxed">Most Part B Advanced Quant & Reasoning
+                                    questions are type-in FUB items with <strong>no options</strong>. Avoid relying on
+                                    option elimination for Digital/Prime targets.</p>
+                            </div>
+                            <div class="rounded-lg bg-white p-3 border border-stone-200">
+                                <div class="font-bold text-stone-800 mb-1">3. Zero Negative Marking & Coding</div>
+                                <p class="text-stone-600 leading-relaxed">Attempt 100% of questions (no negative marks).
+                                    Paid TCS iON variants add Psychometric Traits; Digital/Prime shortlisting also
+                                    requires clearing 90-min Advanced Coding.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 rounded-xl border border-stone-200 bg-[#FAF8F5]/60 p-5 flex flex-col">
+                        <div class="mb-2">
+                            <h3 class="text-base font-extrabold text-stone-900">190-Minute Integrated Exam Pacing</h3>
+                            <p class="text-xs text-stone-500">Part A Foundation (~75–76m) + Part B Advanced (115m).</p>
+                        </div>
+                        <div class="chart-container my-auto">
+                            <canvas id="examStructureChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-extrabold text-stone-900">Verified PYQ Formula &
+                                Shortcut Map (2024–2026 Shifts)</h3>
+                            <p class="text-xs text-stone-500">High-frequency rules directly verified in solved TCS NQT
+                                shift reconstructions.</p>
+                        </div>
+                        <span
+                            class="text-xs font-bold text-teal-800 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full self-start sm:self-auto">9
+                            High-Yield Formula Clusters</span>
+                    </div>
+
+                    <div id="formulaGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-stone-200 bg-white mt-12 py-6">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
+            <p>TCS NQT Master Syllabus Audit & 6-Week Interactive Study Guide · Covers all 47 Original + 15 Discovered
+                Topics.</p>
+            <p class="font-semibold text-stone-600">Progress saves automatically in your browser.</p>
+        </div>
+    </footer>
+
+    <script>
+        const TOPICS_DATA = [
+            { id: "q2", section: "quant", name: "Number System", origin: "original", priority: "critical", week: 1, day: 1, lesson: "Number system basics", practice: "Sets 1–4 + Mocks 1–2", note: "High PYQ frequency: composite divisibility rules (e.g., 24 = 8 × 3), remainders, and unit digits." },
+            { id: "q3", section: "quant", name: "HCF and LCM", origin: "original", priority: "core", week: 1, day: 2, lesson: "HCF and LCM methods", practice: "Sets 1–4 + Mocks 1–2", note: "Focus on bell-ringing intervals, remainder-based HCF/LCM, and fraction HCF/LCM." },
+            { id: "q4", section: "quant", name: "Simplification", origin: "original", priority: "core", week: 1, day: 2, lesson: "Simplification rules", practice: "Sets 1–4 + Mocks 1–2", note: "VBODMAS speed drills, nested fractions, and decimal approximations." },
+            { id: "q5", section: "quant", name: "Surds & Indices", origin: "new", priority: "critical", week: 1, day: 3, lesson: "Laws of exponents & rationalizing surds", practice: "25 targeted simplification Qs", note: "NEWLY ADDED GAP: Frequently tested in Foundation numerical simplification and nested root comparisons." },
+            { id: "q6", section: "quant", name: "Percentages", origin: "original", priority: "core", week: 1, day: 4, lesson: "Percentage calculations", practice: "Sets 1–4 + Mocks 1–2", note: "Foundation backbone for DI, Profit & Loss, and population growth/depreciation." },
+            { id: "q7", section: "quant", name: "Profit and Loss", origin: "original", priority: "critical", week: 1, day: 5, lesson: "Profit and loss concepts", practice: "Sets 1–4 + Mocks 1–2", note: "High PYQ frequency: successive markup + discount (a + b + ab/100) and dishonest dealer weights." },
+            { id: "q8", section: "quant", name: "Simple Interest", origin: "original", priority: "core", week: 1, day: 6, lesson: "Simple interest concepts", practice: "Sets 1–4 + Mocks 1–2", note: "Focus on principal doubling/tripling rates and split-investment SI comparisons." },
+            { id: "q9", section: "quant", name: "Compound Interest", origin: "original", priority: "critical", week: 1, day: 6, lesson: "Compound interest concepts", practice: "Sets 1–4 + Mocks 1–2", note: "High PYQ frequency: quarterly/half-yearly compounding conversions and 2-year/3-year CI–SI difference." },
+            { id: "q10", section: "quant", name: "Ratio and Proportion", origin: "original", priority: "critical", week: 1, day: 7, lesson: "Ratio and proportion concepts", practice: "Sets 1–4 + Mocks 1–2", note: "High PYQ frequency: mean proportional (√ab), third/fourth proportionals, and coin-bag ratios." },
+            { id: "q13", section: "quant", name: "Ages", origin: "original", priority: "core", week: 1, day: 7, lesson: "Age problem methods", practice: "Sets 1–4 + Mocks 1–2", note: "Solve rapidly using constant age-difference ratio scaling." },
+            { id: "q14", section: "quant", name: "Partnership", origin: "original", priority: "conditional", week: 1, day: 7, lesson: "Partnership basics", practice: "Sets 1–2 + Mock 1", note: "Low priority in Foundation; review Capital × Time profit-sharing for Part B Advanced." },
+
+            { id: "q11", section: "quant", name: "Averages", origin: "original", priority: "core", week: 2, day: 8, lesson: "Calculating averages", practice: "Sets 1–4 + Mocks 1–2", note: "Focus on group replacement, inclusion/exclusion shifts, and weighted averages." },
+            { id: "q12", section: "quant", name: "Mixtures and Alligation", origin: "original", priority: "core", week: 2, day: 8, lesson: "Mixture and alligation methods", practice: "Sets 1–4 + Mocks 1–2", note: "Repeated replacement formula and cross-alligation for milk/water or price mixing." },
+            { id: "q15", section: "quant", name: "Time and Work", origin: "original", priority: "critical", week: 2, day: 9, lesson: "Work and rate concepts", practice: "Sets 1–4 + Mocks 1–2", note: "High PYQ frequency: M1D1 = M2D2 chain rule, efficiency ratios, and workers leaving mid-task." },
+            { id: "q16", section: "quant", name: "Pipes and Cisterns", origin: "original", priority: "conditional", week: 2, day: 10, lesson: "Pipes and cisterns lesson", practice: "Sets 1–2 + Mock 1", note: "Direct negative-efficiency variant of Time & Work; practice alternating inlet/outlet pipes." },
+            { id: "q1", section: "quant", name: "Speed, Time and Distance", origin: "original", priority: "critical", week: 2, day: 11, lesson: "Speed and distance concepts", practice: "Sets 1–4 + Mocks 1–2", note: "High PYQ frequency: focus on average speed (2v1v2/(v1+v2)) and overtaking problems." },
+            { id: "q17", section: "quant", name: "Trains, Boats and Streams", origin: "original", priority: "core", week: 2, day: 12, lesson: "Relative speed concepts", practice: "Sets 1–4 + Mocks 1–2", note: "Train platform/pole crossing lengths and upstream vs. downstream speed equations." },
+            { id: "q18", section: "quant", name: "Data Interpretation (Tables, Pie & Bar)", origin: "new", priority: "critical", week: 2, day: 13, lesson: "Tabular, Pie, Bar & Line graph calculations", practice: "10 multi-question DI sets", note: "NEWLY ADDED CRITICAL GAP: Official TCS iON Quantitative category; heavily tested in both Foundation and Advanced." },
+            { id: "q19", section: "quant", name: "Statistics (Mean, Median, Mode, Variance & SD)", origin: "original", priority: "critical", week: 2, day: 14, lesson: "Statistics basics + Variance & Standard Deviation", practice: "Sets 1–4 + Mocks 1–2 + SD drills", note: "ENHANCED: Empirical formula Mode = 3Median - 2Mean and σ = √Variance are direct PYQs." },
+            { id: "q20", section: "quant", name: "Set Theory / Venn Quant", origin: "new", priority: "critical", week: 2, day: 14, lesson: "2-set and 3-set overlap percentage formulas", practice: "20 pass/fail overlap problems", note: "NEWLY ADDED GAP: Classic n(A∪B) = n(A) + n(B) - n(A∩B) exam pass/fail and survey questions." },
+
+            { id: "q24", section: "quant", name: "Algebra", origin: "original", priority: "advanced", week: 3, day: 15, lesson: "Algebra basics", practice: "Sets 1–4 + Mocks 1–2", note: "Key for Part B Advanced: quadratic roots, linear systems, and modulus minima (|ax+b| ≥ 0)." },
+            { id: "q25", section: "quant", name: "Progressions", origin: "original", priority: "core", week: 3, day: 16, lesson: "Sequences and progressions", practice: "Sets 1–4 + Mocks 1–2", note: "Arithmetic (AP) and Geometric (GP) nth term and sum formulas; often appears as FUB items." },
+            { id: "q26", section: "quant", name: "Logarithms", origin: "original", priority: "conditional", week: 3, day: 16, lesson: "Logarithm rules", practice: "Sets 1–2 + Mock 1", note: "Low priority in Foundation; keep base-change and product/quotient laws ready for Part B Advanced." },
+            { id: "q21", section: "quant", name: "Geometry", origin: "original", priority: "advanced", week: 3, day: 17, lesson: "Geometry concepts", practice: "Sets 1–4 + Mocks 1–2", note: "Key for Part B Advanced (Digital/Prime): circle chords/tangents, triangle similarity, and polygon angles." },
+            { id: "q22", section: "quant", name: "Mensuration", origin: "original", priority: "critical", week: 3, day: 18, lesson: "Mensuration concepts", practice: "Sets 1–4 + Mocks 1–2", note: "High PYQ frequency: circle sector area (½ r·l), sphere surface area, and 4-wall room area % change." },
+            { id: "q23", section: "quant", name: "Trigonometry, Heights and Distances", origin: "original", priority: "conditional", week: 3, day: 19, lesson: "Trigonometry for heights and distances", practice: "Sets 1–2 + Mock 1", note: "Low priority in Foundation; revise 30°-60°-90° elevation ratios and basic identities for Advanced." },
+            { id: "q27", section: "quant", name: "Permutations and Combinations", origin: "original", priority: "advanced", week: 3, day: 20, lesson: "Permutation and combination basics", practice: "Sets 1–4 + Mocks 1–2", note: "High value for Part B Advanced (Digital/Prime): word arrangements with vowels together and committee selection." },
+            { id: "q28", section: "quant", name: "Probability", origin: "original", priority: "advanced", week: 3, day: 21, lesson: "Probability basics", practice: "Sets 1–4 + Mocks 1–2", note: "Rare in Foundation over last 2 years, but frequently tested in Part B Advanced (dice, cards, colored balls)." },
+            { id: "l1", section: "logical", name: "Alphanumeric Series", origin: "original", priority: "core", week: 3, day: 21, lesson: "Alphanumeric series patterns", practice: "Sets 1–4 + Mocks 1–2", note: "Missing number/letter series, wrong-term identification, and symbol-letter positional counting." },
+
+            { id: "l2", section: "logical", name: "Analogy", origin: "original", priority: "core", week: 4, day: 22, lesson: "Analogy patterns", practice: "Sets 1–4 + Mocks 1–2", note: "Number-pair logic (squares/cubes/primes), letter-shift analogies, and semantic word pairs." },
+            { id: "l3", section: "logical", name: "Coding and Decoding", origin: "original", priority: "critical", week: 4, day: 22, lesson: "Letter and number coding", practice: "Sets 1–4 + Mocks 1–2", note: "High PYQ frequency: EJOTY reverse-alphabet pairs, cross-letter shifts, and fictitious language substitution." },
+            { id: "l4", section: "logical", name: "Odd One Out & Word Patterns", origin: "new", priority: "critical", week: 4, day: 23, lesson: "Classification, odd-term & meaningful word formation", practice: "30 classification & dictionary Qs", note: "NEWLY ADDED GAP: Official TCS iON Logical category; includes odd number/letter cluster and dictionary ordering." },
+            { id: "l5", section: "logical", name: "Blood Relations", origin: "original", priority: "critical", week: 4, day: 24, lesson: "Family relationship methods", practice: "Sets 1–4 + Mocks 1–2", note: "High PYQ frequency: coded symbol chains (A + B × C) parsed into clean generation trees." },
+            { id: "l6", section: "logical", name: "Direction Sense", origin: "original", priority: "core", week: 4, day: 24, lesson: "Direction sense methods", practice: "Sets 1–4 + Mocks 1–2", note: "Shortest Pythagoras distance, degree-turn rotations, and morning/evening shadow direction." },
+            { id: "l7", section: "logical", name: "Order & Ranking / Scheduling", origin: "new", priority: "critical", week: 4, day: 25, lesson: "Row position, height/weight comparison & day scheduling", practice: "25 ranking & scheduling Qs", note: "NEWLY ADDED GAP: Total = Left + Right - 1, position interchange, and 7-day/month scheduling puzzles." },
+            { id: "l8", section: "logical", name: "Seating Arrangement", origin: "original", priority: "critical", week: 4, day: 26, lesson: "Seating arrangement methods", practice: "Sets 1–4 + Mocks 1–2", note: "High PYQ frequency: linear single/parallel rows and circular inward/outward facing arrangements." },
+            { id: "l9", section: "logical", name: "Puzzles", origin: "original", priority: "core", week: 4, day: 27, lesson: "Reasoning puzzle methods", practice: "Sets 1–4 + Mocks 1–2", note: "Floor/box puzzles and multi-attribute grid matching (person + city + profession)." },
+            { id: "l10", section: "logical", name: "Syllogism", origin: "original", priority: "critical", week: 4, day: 28, lesson: "Syllogism rules", practice: "Sets 1–4 + Mocks 1–2", note: "High PYQ frequency: 'Only a few', 'Some not', and possibility conclusions solved via minimum-overlap Venn." },
+            { id: "l11", section: "logical", name: "Logical Venn Diagrams (incl. Venn DI)", origin: "new", priority: "critical", week: 4, day: 28, lesson: "Class-relation Venn & quantitative region DI", practice: "25 Venn diagram Qs", note: "NEWLY ADDED GAP: Both 3-circle relationship identification and numerical region intersections." },
+
+            { id: "l12", section: "logical", name: "Coded Inequalities & Symbols/Notations", origin: "new", priority: "critical", week: 5, day: 29, lesson: "Symbol-operator substitution & inequality chains", practice: "30 coded symbol Qs", note: "NEWLY ADDED GAP: Replacing @, #, $ with >, <, = or +, −, ×, ÷ and evaluating conclusions." },
+            { id: "l13", section: "logical", name: "Data Sufficiency", origin: "original", priority: "advanced", week: 5, day: 29, lesson: "Data sufficiency methods", practice: "Sets 1–4 + Mocks 1–2", note: "Heavily featured in Part B Advanced Reasoning: test Statement I alone, Statement II alone, then combined." },
+            { id: "l14", section: "logical", name: "Assumptions, Conclusions and Courses of Action", origin: "original", priority: "core", week: 5, day: 30, lesson: "Assumptions, conclusions and actions", practice: "Sets 1–4 + Mocks 1–2", note: "Critical reasoning: avoid extreme assumptions and select practical, problem-solving courses of action." },
+            { id: "l15", section: "logical", name: "Decision Making (Condition/Criteria Selection)", origin: "new", priority: "critical", week: 5, day: 30, lesson: "Eligibility criteria & exception-clause flowcharts", practice: "15 multi-condition caselets", note: "NEWLY ADDED GAP: Official TCS iON category—evaluate candidate eligibility against 4–5 rules and referral exceptions." },
+            { id: "l16", section: "logical", name: "Visual / Spatial Reasoning (Mirror, Water, Figures)", origin: "new", priority: "critical", week: 5, day: 31, lesson: "Mirror/Water images, Figure series, Embedded & Counting figures", practice: "40 non-verbal visual Qs", note: "NEWLY ADDED CRITICAL GAP: Almost every 2025–2026 TCS NQT shift features 2–4 spatial/non-verbal figure questions." },
+            { id: "l17", section: "logical", name: "Paper Cutting & Folding", origin: "new", priority: "critical", week: 5, day: 32, lesson: "Symmetry unfolding of punched paper sheets", practice: "25 paper folding Qs", note: "NEWLY ADDED CRITICAL GAP: Explicitly reported across 2025–2026 Foundation Reasoning shifts." },
+            { id: "l18", section: "logical", name: "Cubes and Cuboids", origin: "original", priority: "core", week: 5, day: 33, lesson: "Cube and cuboid reasoning", practice: "Sets 1–4 + Mocks 1–2", note: "Painted cube cutting formulas: 3-face (8), 2-face (12(n-2)), 1-face (6(n-2)²), 0-face ((n-2)³)." },
+            { id: "l19", section: "logical", name: "Dice", origin: "original", priority: "critical", week: 5, day: 33, lesson: "Dice reasoning", practice: "Sets 1–4 + Mocks 1–2", note: "High PYQ frequency: opposite faces via single/two-common-face rule and open-dice net folding." },
+            { id: "l20", section: "logical", name: "Clocks", origin: "original", priority: "conditional", week: 5, day: 34, lesson: "Clock reasoning", practice: "Set 1 + Mock 1", note: "LOW PRIORITY / SKIP IF SHORT ON TIME: Reported absent in recent Foundation shifts; know |30H - 5.5M| just in case." },
+            { id: "l21", section: "logical", name: "Calendar", origin: "original", priority: "conditional", week: 5, day: 34, lesson: "Calendar reasoning", practice: "Set 1 + Mock 1", note: "LOW PRIORITY / SKIP IF SHORT ON TIME: Reported absent in recent Foundation shifts; know odd-days century rule only." },
+            { id: "v3", section: "verbal", name: "Spotting Errors", origin: "original", priority: "conditional", week: 5, day: 35, lesson: "Grammar error spotting", practice: "Sets 1–2 + Mocks 1–2", note: "Conditional: Core in traditional iON shifts; dropped as standalone in 2026–27 hiring format but rules power FIB." },
+            { id: "v4", section: "verbal", name: "Sentence Correction", origin: "original", priority: "core", week: 5, day: 35, lesson: "Sentence correction rules", practice: "Sets 1–2 + Mocks 1–2", note: "Subject-verb agreement, modifier placement, parallelism, and tense consistency." },
+
+            { id: "v5", section: "verbal", name: "Active/Passive Voice, Tone & Sentence Joining", origin: "new", priority: "critical", week: 6, day: 36, lesson: "Voice transformation, formal/informal tone & connectors", practice: "25 grammar transformation Qs", note: "NEWLY ADDED GAP: Explicitly tested in TCS iON Verbal modules and supports Email Writing tone." },
+            { id: "v6", section: "verbal", name: "Word Order", origin: "original", priority: "conditional", week: 6, day: 37, lesson: "Word order rules", practice: "Sets 1–2 + Mocks 1–2", note: "Conditional: Jumbled phrase rearrangement inside a single sentence (active in traditional iON pattern)." },
+            { id: "v7", section: "verbal", name: "Sentence Ordering (Para-Jumbles)", origin: "original", priority: "conditional", week: 6, day: 37, lesson: "Sentence ordering methods", practice: "Sets 1–2 + Mocks 1–2", note: "Conditional: 4-sentence paragraph ordering using pronoun links and transition cues (traditional pattern)." },
+            { id: "v8", section: "verbal", name: "Synonyms and Antonyms", origin: "original", priority: "conditional", week: 6, day: 38, lesson: "Synonyms and antonyms guide", practice: "Sets 1–2 + Mocks 1–2", note: "Conditional: Dropped as standalone in 2026–27 hiring format, but high-frequency words appear in FIB & RC." },
+            { id: "v9", section: "verbal", name: "Idioms and Phrases", origin: "original", priority: "core", week: 6, day: 38, lesson: "Idiom and phrase meanings", practice: "Sets 1–2 + Mocks 1–2", note: "Common business and contextual idioms tested in Sentence Completion and Cloze passages." },
+            { id: "v10", section: "verbal", name: "One-Word Substitution", origin: "original", priority: "conditional", week: 6, day: 38, lesson: "One-word substitution guide", practice: "Set 1 + Mock 1", note: "Low priority / rare in both patterns; quick review of root-word substitutions is sufficient." },
+            { id: "v2", section: "verbal", name: "Fill in the Blanks", origin: "original", priority: "core", week: 6, day: 39, lesson: "Fill-in-the-blank guide", practice: "Sets 1–2 + Mocks 1–2", note: "Prepositions, phrasal verbs, articles, and contextual vocabulary for single/double blanks." },
+            { id: "v1", section: "verbal", name: "Timed Sentence Completion (25s/Q Speed Drills)", origin: "new", priority: "critical", week: 6, day: 39, lesson: "High-speed contextual grammar & vocab blanks under 25s timer", practice: "3 timed drills of 20 Qs (25s/Q)", note: "NEWLY ADDED 2026–2027 CRITICAL FORMAT: 20 questions with strict 25-second per-question auto-lock and no backtracking." },
+            { id: "v13", section: "verbal", name: "Reading Comprehension & Cloze Test", origin: "new", priority: "critical", week: 6, day: 40, lesson: "Inference passages & paragraph Cloze gap-filling", practice: "6 RC passages + 6 Cloze sets", note: "NEWLY ADDED TRADITIONAL CRITICAL GAP: Official TCS iON staple (up to 8 RC questions + Cloze Test in standard shifts)." },
+            { id: "v11", section: "verbal", name: "Passage Recall (30s Read / 90s Rewrite)", origin: "new", priority: "critical", week: 6, day: 41, lesson: "Active memory note-taking & paraphrasing in 90 seconds", practice: "8 timed 30s-read / 90s-write drills", note: "NEWLY ADDED 2026–2027 CRITICAL TASK: 4 tasks per exam—read a short passage for 30s, then rewrite key facts in your own words in 90s." },
+            { id: "v12", section: "verbal", name: "Professional Email Writing (100+ Words / 9 Mins)", origin: "new", priority: "critical", week: 6, day: 42, lesson: "Structured business email using all given cue phrases", practice: "4 timed 9-minute email prompts", note: "NEWLY ADDED 2026–2027 CRITICAL TASK: 1 task in 9 mins—write ≥100 words incorporating every mandatory cue phrase with zero spelling errors." }
+        ];
+
+        const DAYS_META = [
+            { day: 1, week: 1, title: "Number System & Divisibility Foundations", hours: "1.5 hrs", tip: "Master composite divisibility rules (e.g., 24 = 8 × 3, 72 = 8 × 9) and cyclicity of unit digits." },
+            { day: 2, week: 1, title: "HCF, LCM & VBODMAS Simplification", hours: "2.0 hrs", tip: "Drill nested fraction simplification and bell-ringing / remainder-based HCF-LCM problems." },
+            { day: 3, week: 1, title: "Surds & Indices (Newly Audited Gap)", hours: "1.5 hrs", tip: "Memorize negative/fractional exponent laws and rationalize surds quickly to compare nested roots." },
+            { day: 4, week: 1, title: "Percentage Mechanics & Fraction Equivalents", hours: "1.5 hrs", tip: "Memorize fraction equivalents up to 1/16—this saves 20–30 seconds per question across DI and P&L." },
+            { day: 5, week: 1, title: "Profit, Loss & Successive Discounts", hours: "2.0 hrs", tip: "Use net % change (a + b + ab/100) for markup + discount and practice dishonest-weight ratios." },
+            { day: 6, week: 1, title: "Simple & Compound Interest Conversions", hours: "2.0 hrs", tip: "Focus on converting annual rates into quarterly/half-yearly compounding and 2-year CI–SI difference." },
+            { day: 7, week: 1, title: "Ratios, Ages & Partnership Consolidation", hours: "2.0 hrs", tip: "Practice mean/third proportionals, constant age-gap scaling, and Capital × Time profit splits." },
+
+            { day: 8, week: 2, title: "Averages, Mixtures & Cross-Alligation", hours: "2.0 hrs", tip: "Use cross-alligation for two-group average mixing and repeated milk-water replacement formulas." },
+            { day: 9, week: 2, title: "Time, Work & Efficiency Ratios", hours: "2.0 hrs", tip: "Use the LCM total-work method for workers joining/leaving mid-task and M₁D₁ = M₂D₂ chain rules." },
+            { day: 10, week: 2, title: "Pipes & Cisterns (Negative Efficiency)", hours: "1.5 hrs", tip: "Treat outlet leaks as negative work units per hour and practice alternating inlet/outlet pipes." },
+            { day: 11, week: 2, title: "Speed, Time & Average Speed Mechanics", hours: "2.0 hrs", tip: "Apply 2v₁v₂/(v₁+v₂) for equal-distance round trips and relative speed for overtaking problems." },
+            { day: 12, week: 2, title: "Trains, Boats & Stream Equations", hours: "1.5 hrs", tip: "Remember train length + bridge length for crossing time, and (Downstream ± Upstream)/2 for speeds." },
+            { day: 13, week: 2, title: "Data Interpretation (Tables, Pie & Bar Graphs)", hours: "2.5 hrs", tip: "Critical gap day: practice 10 multi-question DI sets focusing on percentage growth and ratio approximations." },
+            { day: 14, week: 2, title: "Statistics (Variance/SD) & Set Theory Venn", hours: "2.0 hrs", tip: "Memorize Mode = 3Median − 2Mean, σ = √Variance, and 2-set exam pass/fail overlap equations." },
+
+            { day: 15, week: 3, title: "Algebra, Quadratics & Modulus Minima", hours: "2.0 hrs", tip: "Key Part B Advanced topic: practice solving quadratic roots and |ax + b| ≥ 0 without options." },
+            { day: 16, week: 3, title: "Progressions (AP/GP) & Logarithm Laws", hours: "2.0 hrs", tip: "Focus on AP/GP nth term and sum formulas; keep base-change logarithm rules handy for Advanced." },
+            { day: 17, week: 3, title: "Geometry Theorems (Circles & Triangles)", hours: "2.0 hrs", tip: "Target Part B Advanced (Digital/Prime): revise chord-tangent properties, similarity, and polygon angles." },
+            { day: 18, week: 3, title: "2D & 3D Mensuration Formulas", hours: "2.0 hrs", tip: "High PYQ frequency: revise circle sector area (½ r·l), sphere surface area, and 4-wall room area." },
+            { day: 19, week: 3, title: "Trigonometry, Heights & Distances", hours: "1.5 hrs", tip: "Low Foundation priority; memorize 30°-60°-90° elevation ratios and core sin²θ + cos²θ = 1 identities." },
+            { day: 20, week: 3, title: "Permutations & Combinations", hours: "2.0 hrs", tip: "High-value Part B Advanced topic: practice word arrangements (vowels together) and committee selection." },
+            { day: 21, week: 3, title: "Probability & Alphanumeric Series Bridge", hours: "2.0 hrs", tip: "Drill dice, card, and colored-ball probability for Part B, then transition into Week 4 Reasoning series." },
+
+            { day: 22, week: 4, title: "Analogy & Coding-Decoding Mastery", hours: "2.0 hrs", tip: "Write down EJOTY (5-10-15-20-25) and opposite-letter pairs on your rough sheet before starting." },
+            { day: 23, week: 4, title: "Odd One Out & Word Patterns (New Gap)", hours: "1.5 hrs", tip: "Check prime/square/cube number properties first, then letter-gap shifts and dictionary word order." },
+            { day: 24, week: 4, title: "Blood Relations & Direction Sense", hours: "2.0 hrs", tip: "Decode symbol chains (A + B × C) left-to-right into a clean generation tree; use Pythagoras for directions." },
+            { day: 25, week: 4, title: "Order, Ranking & Day Scheduling (New Gap)", hours: "1.5 hrs", tip: "Apply Total = Left + Right − 1 and practice 7-day / floor-position scheduling grids." },
+            { day: 26, week: 4, title: "Linear & Circular Seating Arrangements", hours: "2.0 hrs", tip: "Always lock definite clues first and track inward vs. outward left/right orientation carefully." },
+            { day: 27, week: 4, title: "Multi-Attribute & Floor Reasoning Puzzles", hours: "2.0 hrs", tip: "Build a clean matrix table for person + city + profession clues and eliminate impossible cells." },
+            { day: 28, week: 4, title: "Syllogisms & Logical Venn Diagrams", hours: "2.0 hrs", tip: "Draw minimum-overlap Venn circles for 'Only a few' statements and numerical Venn DI regions." },
+
+            { day: 29, week: 5, title: "Coded Inequalities & Data Sufficiency", hours: "2.0 hrs", tip: "Replace symbol operators cleanly and test Statement I alone vs. Statement II alone before combining." },
+            { day: 30, week: 5, title: "Critical Reasoning & Decision Making Flowcharts", hours: "2.0 hrs", tip: "Map eligibility criteria and exception clauses systematically for Decision Making candidate caselets." },
+            { day: 31, week: 5, title: "Visual & Spatial Reasoning (Critical Gap)", hours: "2.0 hrs", tip: "Drill Mirror images (Left ↔ Right flip), Water images (Top ↕ Bottom flip), and figure counting." },
+            { day: 32, week: 5, title: "Paper Cutting & Folding Symmetry (Critical Gap)", hours: "1.5 hrs", tip: "Unfold punched holes step-by-step across each crease line as a mirror axis." },
+            { day: 33, week: 5, title: "Painted Cubes, Cuboids & Open Dice", hours: "2.0 hrs", tip: "Memorize 3-face (8), 2-face (12(n-2)), 1-face (6(n-2)²), and alternate-face open-dice opposite rules." },
+            { day: 34, week: 5, title: "Clocks & Calendar Quick Formula Check", hours: "1.0 hr", tip: "Low-priority safeguard: review |30H − 5.5M| and century odd-days briefly; do not over-invest time here." },
+            { day: 35, week: 5, title: "Grammar Foundations: Error Spotting & Correction", hours: "2.0 hrs", tip: "Master subject-verb agreement, pronoun-antecedent rules, modifiers, and tense parallelism." },
+
+            { day: 36, week: 6, title: "Active/Passive Voice, Tone & Sentence Joining", hours: "1.5 hrs", tip: "Practice transforming passive constructions into crisp active voice and identifying formal business tone." },
+            { day: 37, week: 6, title: "Word Order & Para-Jumbles (Sentence Ordering)", hours: "2.0 hrs", tip: "Spot mandatory pairs using pronoun links ('this', 'these', 'however') and chronological flow." },
+            { day: 38, week: 6, title: "Vocabulary Builder: Idioms, Synonyms & One-Word", hours: "2.0 hrs", tip: "Prioritize high-frequency business idioms and contextual synonyms used in Fill-in-the-Blanks." },
+            { day: 39, week: 6, title: "Fill in the Blanks & 25s/Q Timed Speed Drills", hours: "2.0 hrs", tip: "Simulate the 2026–2027 hiring timer: solve 20 FIBs at 25 seconds per question with zero backtracking." },
+            { day: 40, week: 6, title: "Reading Comprehension & Cloze Test Sprint", hours: "2.0 hrs", tip: "Essential for traditional TCS iON shifts: read passage questions first, then scan for inference clues." },
+            { day: 41, week: 6, title: "Passage Recall Drills (30s Read / 90s Rewrite)", hours: "2.0 hrs", tip: "Practice 8 timed Passage Recall tasks: capture subject, key numbers/facts, and conclusion in 90 seconds." },
+            { day: 42, week: 6, title: "Professional Email Writing & Full Mock Review", hours: "2.5 hrs", tip: "Complete 4 timed 9-minute emails (100+ words using every cue phrase) and review your 62-topic checklist!" }
+        ];
+
+        const FORMULAS_DATA = [
+            { topic: "Speed, Time & Distance", badge: "March 25 & 26 PYQs", formula: "Avg Speed (equal dist) = (2 · v₁ · v₂) / (v₁ + v₂)  |  Relative Speed = v₁ ± v₂", app: "Round-trip average speeds and same/opposite direction overtaking." },
+            { topic: "Elementary Statistics", badge: "March 25 PYQ", formula: "Mode = 3·Median − 2·Mean  |  Standard Deviation (σ) = √Variance", app: "Direct empirical relation questions and variance-to-SD conversion." },
+            { topic: "Profit, Loss & Discount", badge: "High Frequency", formula: "Net % Change = a + b + (ab / 100)  |  SP = CP × (1 ± r / 100)", app: "Successive markup + discount and reselling at a target profit %." },
+            { topic: "Compound Interest", badge: "High Frequency", formula: "A = P × (1 + r / (100 · n))^(n·t)   [n = 4 quarterly, n = 1 annual]", app: "Converting annual interest rates into 6-month or 9-month quarterly CI." },
+            { topic: "Time & Work", badge: "High Frequency", formula: "M₁ · D₁ · H₁ / W₁ = M₂ · D₂ · H₂ / W₂  |  Work = Efficiency × Time", app: "Men-days scaling and workers joining or leaving mid-task." },
+            { topic: "Mensuration & Geometry", badge: "Verified PYQ", formula: "Sector Area = ½ · r · l  |  Sphere SA = 4πr²  |  4 Walls = 2(l + b)h", app: "Pizza sector area, sphere surface area difference, and room wall % change." },
+            { topic: "Ratios & Set Overlap", badge: "Verified PYQ", formula: "Mean Proportional = √(a·b)  |  n(A ∪ B) = n(A) + n(B) − n(A ∩ B)", app: "Nested mean proportionals and exam pass/fail % overlap problems." },
+            { topic: "Number System & Algebra", badge: "Verified PYQ", formula: "Divisibility by 24 ⇒ Divisible by both 8 & 3  |  |ax + b| ≥ 0", app: "Missing-digit divisibility in 8-digit numbers and modulus minimum value." },
+            { topic: "Reasoning Shortcuts", badge: "Core Rules", formula: "Open Dice: Alternate faces opposite  |  Mirror: Left ↔ Right flip", app: "Cube/Dice net folding, Mirror/Water images, and left-to-right coded family trees." }
+        ];
+
+        const STORAGE_KEY = "tcs_nqt_62_topics_completed_v1";
+
+        // Firebase config loaded from env-config.js (generated from .env / Vercel env vars)
+        const firebaseConfig = window.FIREBASE_CONFIG || {};
+        const isFirebaseConfigured = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
+        let fbAuth = null;
+        let fbDb = null;
+        let currentUser = null;
+        let unsubscribeSnapshot = null;
+
+        if (isFirebaseConfigured && typeof firebase !== "undefined") {
+            firebase.initializeApp(firebaseConfig);
+            fbAuth = firebase.auth();
+            fbDb = firebase.firestore();
+        }
+
+        function setSyncBadge(text, isError = false) {
+            const badge = document.getElementById("syncStatusBadge");
+            if (!badge) return;
+            badge.textContent = text;
+            badge.className = isError
+                ? "px-2 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700"
+                : "px-2 py-1 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800";
+        }
+
+        function updateAuthUI() {
+            const signInBtn = document.getElementById("authSignInBtn");
+            const userPanel = document.getElementById("authUserPanel");
+            const userName = document.getElementById("authUserName");
+            if (!signInBtn || !userPanel) return;
+
+            if (currentUser) {
+                signInBtn.classList.add("hidden");
+                userPanel.classList.remove("hidden");
+                userPanel.classList.add("flex");
+                userName.textContent = currentUser.displayName || currentUser.email || "Account";
+            } else {
+                signInBtn.classList.remove("hidden");
+                userPanel.classList.add("hidden");
+                userPanel.classList.remove("flex");
+            }
+        }
+
+        let completedSet = new Set();
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                completedSet = new Set(JSON.parse(saved));
+            }
+        } catch (e) {
+            completedSet = new Set();
+        }
+
+        function saveLocalProgress() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(completedSet)));
+            } catch (e) { }
+        }
+
+        function saveProgress() {
+            saveLocalProgress();
+            if (fbDb && currentUser) {
+                setSyncBadge("Saving...");
+                fbDb.collection("users").doc(currentUser.uid).set({
+                    completedTopics: Array.from(completedSet),
+                    email: currentUser.email || null,
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                }, { merge: true }).then(() => {
+                    setSyncBadge("Synced");
+                }).catch((err) => {
+                    console.error("Firestore save error:", err);
+                    setSyncBadge("Sync error", true);
+                });
+            }
+        }
+
+        function subscribeToCloudProgress(user) {
+            if (unsubscribeSnapshot) {
+                unsubscribeSnapshot();
+                unsubscribeSnapshot = null;
+            }
+            const docRef = fbDb.collection("users").doc(user.uid);
+            unsubscribeSnapshot = docRef.onSnapshot((doc) => {
+                if (doc.exists) {
+                    const data = doc.data();
+                    if (Array.isArray(data.completedTopics)) {
+                        completedSet = new Set(data.completedTopics);
+                        saveLocalProgress();
+                        updateAllUI();
+                        setSyncBadge("Synced");
+                    }
+                } else {
+                    // First login on this account: push any existing local progress to the cloud
+                    saveProgress();
+                }
+            }, (err) => {
+                console.error("Firestore listen error:", err);
+                setSyncBadge("Offline", true);
+            });
+        }
+
+        function initFirebaseAuth() {
+            const signInBtn = document.getElementById("authSignInBtn");
+            const signOutBtn = document.getElementById("authSignOutBtn");
+
+            if (signInBtn) {
+                signInBtn.addEventListener("click", () => {
+                    if (!fbAuth) {
+                        alert("Firebase is not configured yet. Paste your firebaseConfig into index.html to enable Google Sign-In & cross-device sync.");
+                        return;
+                    }
+                    const provider = new firebase.auth.GoogleAuthProvider();
+                    fbAuth.signInWithPopup(provider).catch((err) => {
+                        console.error("Sign-in error:", err);
+                        alert("Sign-in failed: " + err.message);
+                    });
+                });
+            }
+
+            if (signOutBtn) {
+                signOutBtn.addEventListener("click", () => {
+                    if (!fbAuth) return;
+                    if (unsubscribeSnapshot) {
+                        unsubscribeSnapshot();
+                        unsubscribeSnapshot = null;
+                    }
+                    fbAuth.signOut();
+                });
+            }
+
+            if (fbAuth) {
+                fbAuth.onAuthStateChanged((user) => {
+                    currentUser = user;
+                    updateAuthUI();
+                    if (user) {
+                        subscribeToCloudProgress(user);
+                    } else if (unsubscribeSnapshot) {
+                        unsubscribeSnapshot();
+                        unsubscribeSnapshot = null;
+                    }
+                });
+            }
+        }
+
+        let state = {
+            weekFilter: "all",
+            dayFilter: "all",
+            secFilter: "all",
+            originFilter: "all",
+            priorityFilter: "all",
+            statusFilter: "all",
+            searchQuery: "",
+            chartMode: "progress",
+            verbalMode: "new",
+            expandedTopics: new Set()
+        };
+
+        let coverageChartInstance = null;
+        let progressChartInstance = null;
+        let examStructureChartInstance = null;
+
+        function wrapLabel(str, maxChars = 16) {
+            if (str.length <= maxChars) return str;
+            const words = str.split(" ");
+            const lines = [];
+            let current = "";
+            words.forEach(word => {
+                if ((current + (current ? " " : "") + word).length <= maxChars) {
+                    current += (current ? " " : "") + word;
+                } else {
+                    if (current) lines.push(current);
+                    current = word;
+                }
+            });
+            if (current) lines.push(current);
+            return lines;
+        }
+
+        function getSectionMeta(sec) {
+            if (sec === "quant") return { label: "Quant", badge: "bg-teal-50 text-teal-800 border-teal-200" };
+            if (sec === "logical") return { label: "Logical", badge: "bg-amber-50 text-amber-800 border-amber-200" };
+            return { label: "Verbal", badge: "bg-indigo-50 text-indigo-800 border-indigo-200" };
+        }
+
+        function getPriorityMeta(prio) {
+            if (prio === "critical") return { label: "🔥 Critical / High PYQ", badge: "bg-rose-50 text-rose-700 border-rose-200" };
+            if (prio === "advanced") return { label: "🚀 Advanced (Digital/Prime)", badge: "bg-indigo-50 text-indigo-700 border-indigo-200" };
+            if (prio === "conditional") return { label: "⏸️ Conditional / Low", badge: "bg-stone-100 text-stone-600 border-stone-200" };
+            return { label: "📘 Core Foundation", badge: "bg-sky-50 text-sky-700 border-sky-200" };
+        }
+
+        function toggleTopicCompletion(topicId) {
+            if (completedSet.has(topicId)) {
+                completedSet.delete(topicId);
+            } else {
+                completedSet.add(topicId);
+            }
+            saveProgress();
+            updateAllUI();
+        }
+
+        function updateHeaderAndKPIs() {
+            const total = TOPICS_DATA.length;
+            const done = completedSet.size;
+            const pct = Math.round((done / total) * 100);
+            const remaining = total - done;
+
+            document.getElementById("mobileProgressBadge").textContent = `${done} / ${total} Done`;
+            document.getElementById("headerProgressText").textContent = `${done} / ${total} (${pct}%)`;
+            document.getElementById("headerProgressBar").style.width = `${pct}%`;
+
+            document.getElementById("kpiCompletedCount").textContent = `${done}`;
+            document.getElementById("kpiCompletedPct").textContent = `(${pct}% Complete)`;
+            document.getElementById("kpiRemainingText").textContent = remaining === 0
+                ? "🎉 All 62 topics completed!"
+                : `${remaining} topics remaining in 6-week plan`;
+        }
+
+        function initCharts() {
+            const covCtx = document.getElementById("coverageChart").getContext("2d");
+            coverageChartInstance = new Chart(covCtx, {
+                type: "bar",
+                data: {
+                    labels: [
+                        wrapLabel("Quantitative Aptitude (28)"),
+                        wrapLabel("Logical Reasoning (21)"),
+                        wrapLabel("Verbal Ability (13)")
+                    ],
+                    datasets: [
+                        {
+                            label: "Your Original List (47)",
+                            data: [25, 14, 8],
+                            backgroundColor: "#0F766E",
+                            borderRadius: 6
+                        },
+                        {
+                            label: "Newly Discovered Gaps (+15)",
+                            data: [3, 7, 5],
+                            backgroundColor: "#D97706",
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { stacked: true, grid: { display: false }, ticks: { font: { family: "'Plus Jakarta Sans'", weight: "600", size: 11 } } },
+                        y: { stacked: true, beginAtZero: true, max: 32, ticks: { stepSize: 5, font: { family: "'Plus Jakarta Sans'", size: 11 } }, grid: { color: "#E7E5E4" } }
+                    },
+                    plugins: {
+                        legend: { position: "bottom", labels: { boxWidth: 12, font: { family: "'Plus Jakarta Sans'", size: 11, weight: "600" } } },
+                        tooltip: {
+                            callbacks: {
+                                afterBody: function (items) {
+                                    const idx = items[0].dataIndex;
+                                    const totals = [28, 21, 13];
+                                    return `Complete Master Total: ${totals[idx]} topics`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const progCtx = document.getElementById("progressChart").getContext("2d");
+            progressChartInstance = new Chart(progCtx, {
+                type: "doughnut",
+                data: {
+                    labels: ["Completed To-Dos", "Pending Original", "Pending New Gaps"],
+                    datasets: [{
+                        data: [0, 47, 15],
+                        backgroundColor: ["#0F766E", "#CBD5E1", "#F59E0B"],
+                        borderWidth: 2,
+                        borderColor: "#FFFFFF"
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: "64%",
+                    plugins: {
+                        legend: { position: "bottom", labels: { boxWidth: 12, font: { family: "'Plus Jakarta Sans'", size: 11, weight: "600" } } }
+                    }
+                }
+            });
+
+            const examCtx = document.getElementById("examStructureChart").getContext("2d");
+            examStructureChartInstance = new Chart(examCtx, {
+                type: "bar",
+                data: {
+                    labels: [
+                        wrapLabel("Part A: Numerical (~20 Q)"),
+                        wrapLabel("Part A: Verbal (~25 Q)"),
+                        wrapLabel("Part A: Reasoning (~20 Q)"),
+                        wrapLabel("Part B: Adv Quant+Logic (~15 FUB)"),
+                        wrapLabel("Part B: Adv Coding (2-3 Q)")
+                    ],
+                    datasets: [{
+                        label: "Allocated Minutes",
+                        data: [25, 26, 25, 25, 90],
+                        backgroundColor: ["#0F766E", "#D97706", "#0D9488", "#4338CA", "#334155"],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    indexAxis: "y",
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { beginAtZero: true, max: 100, grid: { color: "#E7E5E4" }, ticks: { font: { family: "'Plus Jakarta Sans'", size: 11 } } },
+                        y: { grid: { display: false }, ticks: { font: { family: "'Plus Jakarta Sans'", size: 11, weight: "600" } } }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function (ctx) {
+                                    return ` ${ctx.raw} Minutes`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateProgressChart() {
+            if (!progressChartInstance) return;
+            if (state.chartMode === "progress") {
+                const doneCount = completedSet.size;
+                let pendingOrig = 0;
+                let pendingNew = 0;
+                TOPICS_DATA.forEach(t => {
+                    if (!completedSet.has(t.id)) {
+                        if (t.origin === "original") pendingOrig++;
+                        else pendingNew++;
+                    }
+                });
+                progressChartInstance.data.labels = [
+                    wrapLabel("Completed Topics"),
+                    wrapLabel("Pending Original"),
+                    wrapLabel("Pending New Gaps")
+                ];
+                progressChartInstance.data.datasets[0].data = [doneCount, pendingOrig, pendingNew];
+                progressChartInstance.data.datasets[0].backgroundColor = ["#0F766E", "#CBD5E1", "#F59E0B"];
+            } else {
+                const counts = { critical: 0, core: 0, advanced: 0, conditional: 0 };
+                TOPICS_DATA.forEach(t => { counts[t.priority]++; });
+                progressChartInstance.data.labels = [
+                    wrapLabel("Critical / High PYQ"),
+                    wrapLabel("Core Foundation"),
+                    wrapLabel("Advanced Digital/Prime"),
+                    wrapLabel("Conditional / Low")
+                ];
+                progressChartInstance.data.datasets[0].data = [counts.critical, counts.core, counts.advanced, counts.conditional];
+                progressChartInstance.data.datasets[0].backgroundColor = ["#E11D48", "#0284C7", "#4338CA", "#A8A29E"];
+            }
+            progressChartInstance.update();
+        }
+
+        function populateDayDropdown() {
+            const select = document.getElementById("daySelectFilter");
+            DAYS_META.forEach(d => {
+                const opt = document.createElement("option");
+                opt.value = String(d.day);
+                opt.textContent = `W${d.week} · Day ${d.day}: ${d.title}`;
+                select.appendChild(opt);
+            });
+        }
+
+        function renderDayPills() {
+            const bar = document.getElementById("dayPillsBar");
+            bar.innerHTML = "";
+
+            const allPill = document.createElement("button");
+            allPill.type = "button";
+            allPill.className = `px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition ${state.dayFilter === "all"
+                    ? "bg-teal-700 text-white border-teal-700 shadow-sm"
+                    : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                }`;
+            allPill.textContent = state.weekFilter === "all" ? "All 42 Days" : `All Week ${state.weekFilter} Days`;
+            allPill.addEventListener("click", () => {
+                state.dayFilter = "all";
+                document.getElementById("daySelectFilter").value = "all";
+                renderRoadmap();
+            });
+            bar.appendChild(allPill);
+
+            DAYS_META.forEach(d => {
+                if (state.weekFilter !== "all" && String(d.week) !== state.weekFilter) return;
+                const dayTopics = TOPICS_DATA.filter(t => t.day === d.day);
+                const doneInDay = dayTopics.filter(t => completedSet.has(t.id)).length;
+                const isComplete = doneInDay === dayTopics.length;
+                const isSelected = state.dayFilter === String(d.day);
+
+                const pill = document.createElement("button");
+                pill.type = "button";
+                pill.className = `px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition flex items-center gap-1.5 ${isSelected
+                        ? "bg-teal-700 text-white border-teal-700 shadow-sm"
+                        : isComplete
+                            ? "bg-teal-50 text-teal-800 border-teal-200"
+                            : "bg-white text-stone-700 border-stone-200 hover:bg-stone-100"
+                    }`;
+                pill.innerHTML = `<span>Day ${d.day}</span><span class="text-[10px] opacity-80">(${doneInDay}/${dayTopics.length})</span>`;
+                pill.addEventListener("click", () => {
+                    state.dayFilter = String(d.day);
+                    document.getElementById("daySelectFilter").value = String(d.day);
+                    renderRoadmap();
+                });
+                bar.appendChild(pill);
+            });
+        }
+
+        function renderRoadmap() {
+            renderDayPills();
+            const grid = document.getElementById("daysGrid");
+            grid.innerHTML = "";
+
+            const visibleDays = DAYS_META.filter(d => {
+                if (state.weekFilter !== "all" && String(d.week) !== state.weekFilter) return false;
+                if (state.dayFilter !== "all" && String(d.day) !== state.dayFilter) return false;
+                return true;
+            });
+
+            visibleDays.forEach(d => {
+                const dayTopics = TOPICS_DATA.filter(t => t.day === d.day);
+                const doneCount = dayTopics.filter(t => completedSet.has(t.id)).length;
+                const pct = Math.round((doneCount / dayTopics.length) * 100);
+
+                const card = document.createElement("div");
+                card.className = `rounded-2xl border p-4 sm:p-5 flex flex-col justify-between transition ${doneCount === dayTopics.length
+                        ? "bg-teal-50/30 border-teal-300"
+                        : "bg-[#FAF8F5]/70 border-stone-200/90"
+                    }`;
+
+                const topicsHtml = dayTopics.map(t => {
+                    const checked = completedSet.has(t.id);
+                    const secMeta = getSectionMeta(t.section);
+                    const originBadge = t.origin === "new"
+                        ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200">NEW GAP</span>`
+                        : `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-stone-100 text-stone-500">ORIG</span>`;
+                    const prioTag = t.priority === "conditional"
+                        ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-stone-200/80 text-stone-600">Low/Cond</span>`
+                        : t.priority === "advanced"
+                            ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-indigo-100 text-indigo-700">Adv</span>`
+                            : "";
+
+                    return `
+        <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-stone-200/80 hover:border-teal-600/50 cursor-pointer transition select-none">
+          <input type="checkbox" class="custom-checkbox mt-0.5" data-topic-id="${t.id}" ${checked ? "checked" : ""}>
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs sm:text-sm font-bold ${checked ? "line-through text-stone-400" : "text-stone-900"}">${t.name}</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 mt-1">
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${secMeta.badge}">${secMeta.label}</span>
+              ${originBadge}
+              ${prioTag}
+              <span class="text-[11px] text-stone-500 truncate">${t.practice}</span>
+            </div>
+          </div>
+        </label>
+      `;
+                }).join("");
+
+                card.innerHTML = `
+      <div>
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold bg-stone-900 text-white">WEEK ${d.week} · DAY ${d.day}</span>
+              <span class="text-xs font-semibold text-stone-500">⏱️ ${d.hours}</span>
+            </div>
+            <h3 class="text-base font-extrabold text-stone-900 mt-1.5">${d.title}</h3>
+          </div>
+          <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${doneCount === dayTopics.length ? "bg-teal-700 text-white" : "bg-white border border-stone-200 text-stone-700"
+                    }">${doneCount}/${dayTopics.length}</span>
+        </div>
+
+        <div class="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden mb-3">
+          <div class="h-full bg-teal-700 transition-all duration-300" style="width: ${pct}%"></div>
+        </div>
+
+        <div class="space-y-2 mb-3">
+          ${topicsHtml}
+        </div>
+      </div>
+
+      <div class="rounded-lg bg-white/90 border border-stone-200/80 px-3 py-2 text-xs text-stone-600">
+        <strong class="text-stone-800">💡 Day ${d.day} Tip:</strong> ${d.tip}
+      </div>
+    `;
+
+                card.querySelectorAll("input[type='checkbox']").forEach(cb => {
+                    cb.addEventListener("change", (e) => {
+                        toggleTopicCompletion(e.target.dataset.topicId);
+                    });
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        function renderMasterTopicsList() {
+            const container = document.getElementById("masterTopicsList");
+            container.innerHTML = "";
+
+            const q = state.searchQuery.trim().toLowerCase();
+
+            const filtered = TOPICS_DATA.filter(t => {
+                if (state.secFilter !== "all" && t.section !== state.secFilter) return false;
+                if (state.originFilter !== "all" && t.origin !== state.originFilter) return false;
+                if (state.priorityFilter !== "all" && t.priority !== state.priorityFilter) return false;
+                const isDone = completedSet.has(t.id);
+                if (state.statusFilter === "done" && !isDone) return false;
+                if (state.statusFilter === "pending" && isDone) return false;
+                if (q && !t.name.toLowerCase().includes(q) && !t.note.toLowerCase().includes(q) && !t.lesson.toLowerCase().includes(q)) return false;
+                return true;
+            });
+
+            document.getElementById("filteredCountLabel").textContent = `Showing ${filtered.length} of ${TOPICS_DATA.length} topics`;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+      <div class="col-span-full rounded-xl border border-dashed border-stone-300 p-8 text-center">
+        <p class="text-sm font-bold text-stone-700">No topics match your current filters.</p>
+        <p class="text-xs text-stone-500 mt-1">Try clearing the search box or resetting the dropdown filters.</p>
+      </div>
+    `;
+                return;
+            }
+
+            filtered.forEach(t => {
+                const isDone = completedSet.has(t.id);
+                const isExpanded = state.expandedTopics.has(t.id);
+                const secMeta = getSectionMeta(t.section);
+                const prioMeta = getPriorityMeta(t.priority);
+
+                const row = document.createElement("div");
+                row.className = `rounded-xl border p-3.5 transition ${isDone ? "bg-teal-50/25 border-teal-200/80" : "bg-[#FAF8F5]/60 border-stone-200 hover:border-stone-300"
+                    }`;
+
+                row.innerHTML = `
+      <div class="flex items-start gap-3">
+        <input type="checkbox" class="custom-checkbox mt-0.5" data-topic-id="${t.id}" ${isDone ? "checked" : ""}>
+        <div class="flex-1 min-w-0 cursor-pointer topic-expand-trigger" data-topic-id="${t.id}">
+          <div class="flex items-start justify-between gap-2">
+            <span class="text-sm font-bold ${isDone ? "line-through text-stone-400" : "text-stone-900"}">${t.name}</span>
+            <span class="shrink-0 px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-stone-800 text-white">W${t.week} · Day ${t.day}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${secMeta.badge}">${secMeta.label}</span>
+            ${t.origin === "new"
+                        ? `<span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200">✨ New Gap</span>`
+                        : `<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-white text-stone-600 border border-stone-200">Original</span>`
+                    }
+            <span class="px-2 py-0.5 rounded text-[10px] font-semibold border ${prioMeta.badge}">${prioMeta.label}</span>
+          </div>
+          ${isExpanded ? `
+            <div class="mt-2.5 pt-2.5 border-t border-stone-200/80 text-xs space-y-1 text-stone-600">
+              <div><strong class="text-stone-800">📘 Lesson:</strong> ${t.lesson}</div>
+              <div><strong class="text-stone-800">🎯 Target Practice:</strong> ${t.practice}</div>
+              <div><strong class="text-stone-800">📌 Exam Audit Note:</strong> ${t.note}</div>
+            </div>
+          ` : `
+            <p class="mt-1.5 text-xs text-stone-500 line-clamp-1">${t.note}</p>
+          `}
+        </div>
+      </div>
+    `;
+
+                row.querySelector("input[type='checkbox']").addEventListener("change", (e) => {
+                    toggleTopicCompletion(e.target.dataset.topicId);
+                });
+
+                row.querySelector(".topic-expand-trigger").addEventListener("click", () => {
+                    if (state.expandedTopics.has(t.id)) {
+                        state.expandedTopics.delete(t.id);
+                    } else {
+                        state.expandedTopics.add(t.id);
+                    }
+                    renderMasterTopicsList();
+                });
+
+                container.appendChild(row);
+            });
+        }
+
+        function renderVerbalPatternCard() {
+            const container = document.getElementById("verbalPatternCard");
+            if (state.verbalMode === "new") {
+                container.innerHTML = `
+      <div class="rounded-lg bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 font-semibold">
+        🔥 Reported in 2026–2027 TCS Priority NQT Drives (25 Questions / 26 Minutes Total)
+      </div>
+      <ul class="space-y-2 text-xs sm:text-sm">
+        <li class="flex items-start gap-2"><span class="font-bold text-teal-700">1. Timed Sentence Completion (20 Qs):</span> <span>Strict <strong>25-second per-question timer</strong> with auto-advance and no backtracking.</span></li>
+        <li class="flex items-start gap-2"><span class="font-bold text-teal-700">2. Passage Recall (4 Tasks):</span> <span>Read a short passage for <strong>30 seconds</strong>, then type what you remember in your own words in <strong>90 seconds</strong>.</span></li>
+        <li class="flex items-start gap-2"><span class="font-bold text-teal-700">3. Professional Email Writing (1 Task):</span> <span>Write at least <strong>100 words in 9 minutes</strong> using every given mandatory cue phrase.</span></li>
+        <li class="text-xs text-stone-500 pt-1"><em>Note:</em> Standalone Error Spotting, Para-Jumbles, Word Order, and Synonyms/Antonyms are dropped here, though grammar & vocab remain essential for the 20 FIB items.</li>
+      </ul>
+    `;
+            } else {
+                container.innerHTML = `
+      <div class="rounded-lg bg-teal-50 border border-teal-200 p-3 text-xs text-teal-900 font-semibold">
+        📘 Standard TCS iON Cognitive & 2025 Hiring Shifts (~24–25 Questions / 25 Minutes)
+      </div>
+      <ul class="space-y-2 text-xs sm:text-sm">
+        <li class="flex items-start gap-2"><span class="font-bold text-teal-700">1. Reading Comprehension (Up to 8 Qs):</span> <span>Typically 3 short passages with 2–3 inference and vocabulary-in-context questions each.</span></li>
+        <li class="flex items-start gap-2"><span class="font-bold text-teal-700">2. Cloze Test & Fill in the Blanks:</span> <span>Paragraph gap-filling testing prepositions, connectors, and contextual word choice.</span></li>
+        <li class="flex items-start gap-2"><span class="font-bold text-teal-700">3. Para-Jumbles, Word Order & Error Spotting:</span> <span>4-sentence ordering, phrase arrangement, subject-verb agreement, and Active/Passive voice.</span></li>
+        <li class="text-xs text-stone-500 pt-1"><em>Tip:</em> Always check your official TCS exam-slot email sent 4–5 days before the test to verify which Verbal variant applies to your batch.</li>
+      </ul>
+    `;
+            }
+        }
+
+        function renderFormulaGrid() {
+            const grid = document.getElementById("formulaGrid");
+            grid.innerHTML = FORMULAS_DATA.map(f => `
+    <div class="rounded-xl border border-stone-200 bg-[#FAF8F5] p-4 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h4 class="text-sm font-extrabold text-stone-900">${f.topic}</h4>
+          <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-teal-100 text-teal-800">${f.badge}</span>
+        </div>
+        <div class="rounded-lg bg-white border border-stone-200/90 p-2.5 font-mono-code text-xs font-semibold text-stone-800 leading-relaxed mb-2.5">
+          ${f.formula}
+        </div>
+      </div>
+      <p class="text-xs text-stone-600"><strong class="text-stone-800">PYQ Focus:</strong> ${f.app}</p>
+    </div>
+  `).join("");
+        }
+
+        function updateAllUI() {
+            updateHeaderAndKPIs();
+            updateProgressChart();
+            renderRoadmap();
+            renderMasterTopicsList();
+        }
+
+        function bindEvents() {
+            document.getElementById("resetProgressBtn").addEventListener("click", () => {
+                completedSet.clear();
+                saveProgress();
+                updateAllUI();
+            });
+
+            document.getElementById("checkLowPriorityBtn").addEventListener("click", () => {
+                TOPICS_DATA.forEach(t => {
+                    if (t.priority === "conditional") completedSet.add(t.id);
+                });
+                saveProgress();
+                updateAllUI();
+            });
+
+            document.getElementById("chartModeProgress").addEventListener("click", (e) => {
+                state.chartMode = "progress";
+                e.target.className = "px-2.5 py-1 rounded-md bg-white text-stone-900 shadow-sm transition";
+                document.getElementById("chartModePriority").className = "px-2.5 py-1 rounded-md text-stone-600 hover:text-stone-900 transition";
+                updateProgressChart();
+            });
+
+            document.getElementById("chartModePriority").addEventListener("click", (e) => {
+                state.chartMode = "priority";
+                e.target.className = "px-2.5 py-1 rounded-md bg-white text-stone-900 shadow-sm transition";
+                document.getElementById("chartModeProgress").className = "px-2.5 py-1 rounded-md text-stone-600 hover:text-stone-900 transition";
+                updateProgressChart();
+            });
+
+            document.querySelectorAll(".week-filter-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    state.weekFilter = btn.dataset.week;
+                    state.dayFilter = "all";
+                    document.getElementById("daySelectFilter").value = "all";
+                    document.querySelectorAll(".week-filter-btn").forEach(b => {
+                        b.className = b === btn
+                            ? "week-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-900 text-white transition"
+                            : "week-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition";
+                    });
+                    renderRoadmap();
+                });
+            });
+
+            document.getElementById("daySelectFilter").addEventListener("change", (e) => {
+                state.dayFilter = e.target.value;
+                if (state.dayFilter !== "all") {
+                    state.weekFilter = "all";
+                    document.querySelectorAll(".week-filter-btn").forEach(b => {
+                        b.className = b.dataset.week === "all"
+                            ? "week-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-900 text-white transition"
+                            : "week-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition";
+                    });
+                }
+                renderRoadmap();
+            });
+
+            document.querySelectorAll(".sec-tab-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    state.secFilter = btn.dataset.sec;
+                    document.querySelectorAll(".sec-tab-btn").forEach(b => {
+                        b.className = b === btn
+                            ? "sec-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-teal-700 text-white shadow-sm transition"
+                            : "sec-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition";
+                    });
+                    renderMasterTopicsList();
+                });
+            });
+
+            document.getElementById("originFilter").addEventListener("change", (e) => {
+                state.originFilter = e.target.value;
+                renderMasterTopicsList();
+            });
+
+            document.getElementById("priorityFilter").addEventListener("change", (e) => {
+                state.priorityFilter = e.target.value;
+                renderMasterTopicsList();
+            });
+
+            document.getElementById("statusFilter").addEventListener("change", (e) => {
+                state.statusFilter = e.target.value;
+                renderMasterTopicsList();
+            });
+
+            document.getElementById("topicSearchInput").addEventListener("input", (e) => {
+                state.searchQuery = e.target.value;
+                renderMasterTopicsList();
+            });
+
+            document.getElementById("verbalNewBtn").addEventListener("click", (e) => {
+                state.verbalMode = "new";
+                e.target.className = "px-3 py-1 rounded-md bg-teal-700 text-white shadow-sm transition";
+                document.getElementById("verbalOldBtn").className = "px-3 py-1 rounded-md text-stone-700 hover:text-stone-900 transition";
+                renderVerbalPatternCard();
+            });
+
+            document.getElementById("verbalOldBtn").addEventListener("click", (e) => {
+                state.verbalMode = "old";
+                e.target.className = "px-3 py-1 rounded-md bg-teal-700 text-white shadow-sm transition";
+                document.getElementById("verbalNewBtn").className = "px-3 py-1 rounded-md text-stone-700 hover:text-stone-900 transition";
+                renderVerbalPatternCard();
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            populateDayDropdown();
+            initCharts();
+            renderVerbalPatternCard();
+            renderFormulaGrid();
+            bindEvents();
+            initFirebaseAuth();
+            updateAllUI();
+        });
+    </script>
+</body>
+
+</html>
